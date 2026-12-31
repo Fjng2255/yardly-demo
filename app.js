@@ -127,6 +127,19 @@
     { v: "service", emoji: "🛠️", zh: "服务技能", en: "Services", subs: ["维修", "设计", "跑腿", "摄影", "定制"] },
     { v: "other", emoji: "📦", zh: "其他", en: "Other", subs: ["暂无法归类"] }
   ];
+  const GOOFISH_CATS = [
+    { v: "phone", emoji: "📱", zh: "手机数码", en: "Phones & digital", subs: ["苹果手机", "三星手机", "华为手机", "小米手机", "OPPO手机", "vivo手机", "笔记本电脑", "平板电脑", "蓝牙耳机", "智能手表", "单反相机", "ccd", "显示器", "键盘鼠标"] },
+    { v: "fashion", emoji: "👗", zh: "服饰箱包", en: "Fashion & bags", subs: ["女装", "男装", "运动鞋", "包", "手表", "珠宝首饰"] },
+    { v: "skill", emoji: "🛠️", zh: "技能卡券", en: "Skills & tickets", subs: ["本地服务", "线上服务", "摄影", "设计", "跑腿", "演出票", "优惠券", "潮玩"] },
+    { v: "baby", emoji: "🍼", zh: "母婴美妆", en: "Baby & beauty", subs: ["婴儿用品", "玩具", "童车", "护肤", "彩妆", "香水"] },
+    { v: "home", emoji: "🛋️", zh: "家具家电", en: "Home & appliance", subs: ["床", "沙发", "冰箱", "洗衣机", "空调", "厨房小电", "灯具"] },
+    { v: "wenwan", emoji: "📿", zh: "文玩珠宝", en: "Collectibles & jewelry", subs: ["文玩", "邮票", "钱币", "珠宝", "礼品", "紫砂壶"] },
+    { v: "food", emoji: "🍫", zh: "食品宠物", en: "Food & pets", subs: ["食品", "宠物用品", "花卉"] },
+    { v: "book", emoji: "📚", zh: "图书游戏", en: "Books & games", subs: ["图书", "教材", "游戏主机", "卡带", "音像"] },
+    { v: "car", emoji: "🚗", zh: "汽车租房", en: "Auto & rental", subs: ["汽车用品", "电动车", "摩托车", "租房"] },
+    { v: "industry", emoji: "🏭", zh: "五金设备", en: "Industrial", subs: ["五金", "设备", "农牧"] }
+  ];
+
   const ITEM_FLAGS = {
     1: { inspect: true, freeShip: false },
     2: { inspect: false, freeShip: true },
@@ -152,6 +165,15 @@
     { id: 18, type: "goods", cat: "collect", subcat: "pin", emoji: "🧿", bg: "linear-gradient(135deg,#8BD8E8,#238FC8)", title_zh: "复古搪瓷徽章收藏 一组12枚", title_en: "Vintage enamel pins, set of 12", desc_zh: "复古搪瓷徽章一组 12 枚，无重复，成色自然，适合收藏和搭配。", desc_en: "Set of 12 vintage enamel pins, no duplicates, natural wear, great for collecting.", price: 45, cond: 2, loc_zh: "Portland, OR", loc_en: "Portland, OR", dist: "3 km", browse: 310, tags_zh: ["复古", "一组12枚", "无重复"], tags_en: ["Vintage", "Set of 12", "No dupes"], seller: { name: "Ivy", emoji: "🍀", color: "#58B7A6", verified: true, brand: false, score: 4.8, sold: 6 } },
     { id: 19, type: "goods", cat: "collect", subcat: "stamp", emoji: "📮", bg: "linear-gradient(135deg,#9BE0EE,#2D9BD2)", title_zh: "老邮票合集 含稀有票", title_en: "Vintage stamp collection with rare pieces", desc_zh: "老邮票一册，含几枚稀有票，品相良好，附透明护邮袋。", desc_en: "Vintage stamp album with a few rare pieces, good condition, protective sleeves included.", price: 95, orig: 150, cond: 3, loc_zh: "Philadelphia, PA", loc_en: "Philadelphia, PA", dist: "4 km", browse: 410, tags_zh: ["老邮票", "含稀有票", "带护邮袋"], tags_en: ["Vintage", "Rare", "Sleeved"], seller: { name: "Otis", emoji: "🕊️", color: "#5B9BD5", verified: true, brand: false, score: 4.8, sold: 7 } },
     { id: 20, type: "goods", cat: "collect", subcat: "toy", emoji: "🤖", bg: "linear-gradient(135deg,#8BD8E8,#238FC8)", title_zh: "复古铁皮机器人 可动", title_en: "Vintage tin robot, wind-up", desc_zh: "复古铁皮发条机器人，关节可动，有轻微岁月痕迹，收藏摆件。", desc_en: "Vintage wind-up tin robot, movable joints, light age wear, display piece.", price: 140, orig: 220, cond: 3, loc_zh: "Detroit, MI", loc_en: "Detroit, MI", dist: "6 km", browse: 560, tags_zh: ["铁皮", "发条", "可动"], tags_en: ["Tin", "Wind-up", "Movable"], seller: { name: "Rex", emoji: "🤖", color: "#E0A35A", verified: true, brand: false, score: 4.7, sold: 11 } }
+  );
+
+  ITEMS.push(
+    { id: 21, type: "goods", cat: "game", virtual: true, emoji: "🎮", bg: "linear-gradient(135deg,#6FC9E8,#1570C9)", title_zh: "游戏账号 全角色 可改绑", title_en: "Game account, all characters, rebindable", desc_zh: "虚拟商品，发货方式为账号交接，支持平台担保和改绑验证。", desc_en: "Virtual item, delivered by account handover, escrow and rebind supported.", price: 90, orig: 160, cond: 1, loc_zh: "Online", loc_en: "Online", browse: 1530, tags_zh: ["虚拟商品", "可改绑", "平台担保"], tags_en: ["Virtual", "Rebindable", "Escrow"], seller: { name: "Nero", emoji: "🎮", color: "#5B9BD5", verified: true, brand: false, score: 4.8, sold: 31 } },
+    { id: 22, type: "goods", cat: "ticket", virtual: true, emoji: "🎁", bg: "linear-gradient(135deg,#6FC9E8,#1570C9)", title_zh: "电子礼品卡 面值100美元", title_en: "$100 e-gift card", desc_zh: "虚拟商品，卡密发货，支持验卡，秒发。", desc_en: "Virtual item, code delivery, verifiable, instant.", price: 88, orig: 100, cond: 1, loc_zh: "Online", loc_en: "Online", browse: 890, tags_zh: ["虚拟商品", "卡密", "秒发"], tags_en: ["Virtual", "Code", "Instant"], seller: { name: "Tia", emoji: "🎁", color: "#E08A9E", verified: true, brand: false, score: 4.9, sold: 56 } },
+    { id: 23, type: "service", cat: "service", svcType: "local", emoji: "🔧", bg: "linear-gradient(135deg,#C7F0F8,#48B8D8)", title_zh: "同城上门维修 家电家具", title_en: "Local repair service, appliances & furniture", desc_zh: "本地服务，上门维修，按件报价，支持平台担保。", desc_en: "Local service, on-site repair, quote by item, escrow supported.", price: 40, cond: 1, loc_zh: "San Francisco, CA", loc_en: "San Francisco, CA", browse: 420, tags_zh: ["本地服务", "上门", "按件报价"], tags_en: ["Local", "On-site", "Per item"], seller: { name: "Otis", emoji: "🔧", color: "#58B7A6", verified: true, brand: false, score: 4.7, sold: 18 } },
+    { id: 24, type: "service", cat: "service", svcType: "online", emoji: "🎨", bg: "linear-gradient(135deg,#C7F0F8,#48B8D8)", title_zh: "Logo 与海报设计 线上服务", title_en: "Logo & poster design, online", desc_zh: "线上服务，远程交付，提供 2 版初稿，按项目报价。", desc_en: "Online service, remote delivery, two drafts, per-project quote.", price: 120, cond: 1, loc_zh: "Online", loc_en: "Online", browse: 680, tags_zh: ["线上服务", "远程交付", "出稿快"], tags_en: ["Online", "Remote", "Fast"], seller: { name: "Iris", emoji: "🎨", color: "#D98AB4", verified: true, brand: false, score: 5.0, sold: 42 } },
+    { id: 25, type: "service", cat: "service", svcType: "local", emoji: "🛵", bg: "linear-gradient(135deg,#C7F0F8,#48B8D8)", title_zh: "同城跑腿代办", title_en: "Local errand service", desc_zh: "本地服务，代取、代送、代排队，按距离和时间计价。", desc_en: "Local service, pickup, delivery, queuing, priced by distance and time.", price: 25, cond: 1, loc_zh: "Los Angeles, CA", loc_en: "Los Angeles, CA", browse: 360, tags_zh: ["本地服务", "代取代送", "按距离计价"], tags_en: ["Local", "Errand", "By distance"], seller: { name: "Moe", emoji: "🛵", color: "#E0A35A", verified: true, brand: false, score: 4.8, sold: 23 } },
+    { id: 26, type: "service", cat: "service", svcType: "online", emoji: "🌐", bg: "linear-gradient(135deg,#C7F0F8,#48B8D8)", title_zh: "中英翻译与润色", title_en: "Chinese-English translation & editing", desc_zh: "线上服务，文档、简历、论文翻译润色，按时交付。", desc_en: "Online service, documents, resumes, essays, on-time delivery.", price: 35, cond: 1, loc_zh: "Online", loc_en: "Online", browse: 510, tags_zh: ["线上服务", "翻译润色", "按时交付"], tags_en: ["Online", "Translation", "On-time"], seller: { name: "Lin", emoji: "🌐", color: "#5B9BD5", verified: true, brand: false, score: 4.9, sold: 37 } }
   );
 
   const CONVS = [
@@ -211,7 +233,8 @@
 
   function badgeHtml(item) {
     if (item.type === "want") return `<span class="badge want">${t("navWant")}</span>`;
-    if (item.type === "service") return `<span class="badge brand">${t("svc")}</span>`;
+    if (item.virtual) return `<span class="badge trust" style="background:#F0F0FF;color:#6C5BD6">🌐 ${state.lang === "zh" ? "虚拟商品" : "Virtual"}</span>`;
+    if (item.type === "service") return `<span class="badge brand">${item.svcType === "local" ? (state.lang === "zh" ? "📍 本地服务" : "📍 Local") : (state.lang === "zh" ? "💻 线上服务" : "💻 Online")}</span>`;
     return "";
   }
 
@@ -276,6 +299,9 @@
   function itemCard(item) {
     const title = state.lang === "zh" ? item.title_zh : item.title_en;
     const cls = item.type === "want" ? "item-card want-card" : "item-card";
+    const wants = item.wants || Math.max(1, Math.round(item.browse / 20));
+    const credit = item.seller.score >= 4.8 ? (state.lang === "zh" ? "卖家信用极好" : "Great credit") : (state.lang === "zh" ? "卖家信用优秀" : "Good credit");
+    const mask = item.seller.name[0] + "***" + item.seller.name.slice(-1);
     const priceLine = item.type === "want"
       ? `${t("budget")} ${price(item.budget[0], { withCur: false })}–${price(item.budget[1])}`
       : item.type === "service"
@@ -283,12 +309,13 @@
         : `${state.lang === "zh" ? "¥" : "$"}${price(item.price, { withCur: false })}`;
     return `
       <div class="${cls}" data-item="${item.id}">
-        <div class="item-img" style="background:${item.bg}">${item.emoji}${badgeHtml(item)}</div>
+        <div class="item-img" style="background:${item.bg};height:${112 + (item.id % 3) * 22}px">${item.emoji}${badgeHtml(item)}</div>
         <div class="item-body">
           <div class="item-title">${esc(title)}</div>
           <div class="item-price">${priceLine}</div>
           ${item.type === "want" ? `<div class="item-meta" style="margin-top:3px">${wantMeta(item)}</div>` : ""}
-          <div class="item-meta"><span>${esc(state.lang === "zh" ? item.loc_zh : item.loc_en)}</span><span>${item.dist || item.browse + " " + t("browse")}</span></div>
+          <div class="item-meta"><span>${wants} ${state.lang === "zh" ? "人想要" : "want it"}</span><span>${esc(state.lang === "zh" ? item.loc_zh : item.loc_en)}</span></div>
+          <div style="display:flex;align-items:center;gap:5px;margin-top:6px"><span style="font-size:14px">${item.seller.emoji}</span><span style="font-size:11px;color:var(--ink-2)">${mask}</span><span class="badge trust" style="background:#F0F6FA;color:var(--ink-2);font-weight:600">${credit}</span></div>
         </div>
       </div>`;
   }
@@ -377,8 +404,28 @@
     $("#content").innerHTML = `
       <div class="searchbar" data-act="searchFocus">🔍 <span><b>${t("search")}</b></span></div>
       <div class="diamond">
-        ${CATEGORIES.slice(0, 8).map((c) => `<div class="diamond-item" data-catopen="${c.v}"><div class="diamond-ico">${c.emoji}</div><div>${state.lang === "zh" ? c.zh : c.en}</div></div>`).join("")}
+        ${GOOFISH_CATS.slice(0, 8).map((c) => `<div class="diamond-item" data-catopen="${c.v}"><div class="diamond-ico">${c.emoji}</div><div>${state.lang === "zh" ? c.zh : c.en}</div></div>`).join("")}
         <div class="diamond-item" data-catopen="all"><div class="diamond-ico">🧭</div><div>${state.lang === "zh" ? "全部分类" : "All"}</div></div>
+      </div>
+      <div class="channels">
+        <span class="on">${state.lang === "zh" ? "推荐" : "For you"}</span>
+        <span>${state.lang === "zh" ? "附近" : "Nearby"}</span>
+        <span>${state.lang === "zh" ? "好价" : "Deals"}</span>
+        <span>${state.lang === "zh" ? "回收" : "Recycle"}</span>
+        <span style="color:#B9C6D1">${state.lang === "zh" ? "直播" : "Live"}</span>
+      </div>
+      <div class="banner" style="background:linear-gradient(135deg,#FFE7C9,#FFD1A8)">
+        <div><div style="font-weight:800;color:#A85C00">🔥 ${state.lang === "zh" ? "好价捡漏" : "Hot deals"}</div><div style="font-size:12px;color:#B9782A">${state.lang === "zh" ? "海外仓尾货 · 低价折扣" : "Warehouse tails · big discounts"}</div></div>
+        <span style="font-size:32px">🛍️</span>
+      </div>
+      <div class="channel-grid">
+        ${[["👗", "衣橱捡漏", "时尚美衣低价淘", 162, 34, "#FFE7EC"], ["🎌", "二次元", "烫门新品随手入", 5800, 700, "#EEF0FF"], ["📱", "手机数码", "热门装备省心入", 698, 389, "#E7F6FF"], ["🎫", "省钱卡券", "吃喝玩乐放心购", 990, 986, "#FFF3DF"]].map((c) => `
+          <div class="channel-card" style="background:${c[5]}">
+            <div style="font-size:28px">${c[0]}</div>
+            <div style="font-weight:800;margin-top:2px">${c[1]}</div>
+            <div style="font-size:11px;color:var(--ink-2)">${c[2]}</div>
+            <div style="margin-top:5px;font-weight:800;color:var(--c3)">${state.lang === "zh" ? "¥" + c[3] : "$" + Math.round(c[3] / RATE)} <small style="color:#B7C2CC;text-decoration:line-through;font-weight:500">${state.lang === "zh" ? "¥" + c[4] : "$" + Math.round(c[4] / RATE)}</small></div>
+          </div>`).join("")}
       </div>
       <div class="filterbar">
         <span class="pchip ${state.homeFilter.sort === "default" ? "active" : ""}" data-sort="default">${t("sortDefault")}</span>
@@ -694,8 +741,8 @@
     $("#bottomnav").innerHTML = "";
     const q = state.query.trim().toLowerCase();
     const results = q ? ITEMS.filter((i) => (state.lang === "zh" ? i.title_zh : i.title_en).toLowerCase().includes(q) || (state.lang === "zh" ? i.desc_zh : i.desc_en).toLowerCase().includes(q)) : [];
-    const hot = ["机械表", "iPhone", "黑胶", "手办", "相机"];
-    const hist = ["手表", "游戏机", "球星卡"];
+    const hot = ["热水袋", "穿戴甲", "儿童羽绒服", "巧克力", "手机壳", "苹果手机"];
+    const hist = ["机械表", "游戏机", "球星卡"];
     $("#content").innerHTML = `
       <div class="searchbar" style="margin-top:4px">
         <input id="searchInput" class="input" style="border:0;padding:0;background:transparent" placeholder="${t("search")}" value="${esc(state.query)}">
@@ -719,7 +766,7 @@
     $("#bottomnav").innerHTML = "";
     $("#content").innerHTML = `
       <div class="feed" style="grid-template-columns:1fr">
-        ${CATEGORIES.map((c) => `
+        ${GOOFISH_CATS.map((c) => `
           <div class="card" style="margin-bottom:8px">
             <div style="display:flex;align-items:center;gap:10px"><div class="row-ico" style="background:#EAF6FC">${c.emoji}</div><div class="row-main">${state.lang === "zh" ? c.zh : c.en}</div></div>
             <div class="tags" style="margin-top:8px">${c.subs.map((s) => `<span data-subcat="${c.v}:${s}">${s}</span>`).join("")}</div>
