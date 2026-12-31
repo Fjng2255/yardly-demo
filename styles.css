@@ -69,10 +69,18 @@ body { padding: 0 20px 40px; }
   box-shadow: 0 8px 18px rgba(20,120,201,.25);
 }
 
-.stage { max-width: 1120px; margin: 6px auto 0; display: flex; justify-content: center; }
+.stage {
+  width: calc(392px * var(--scale, 1));
+  height: calc(812px * var(--scale, 1));
+  margin: 6px auto 0;
+  display: flex;
+  justify-content: center;
+}
 
 .phone {
   width: 392px; height: 812px;
+  transform: scale(var(--scale, 1));
+  transform-origin: top left;
   border-radius: 46px;
   background: #0F1D2B;
   padding: 10px;

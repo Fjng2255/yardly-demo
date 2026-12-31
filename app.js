@@ -8,7 +8,7 @@
       navHome: "首页", navCity: "同城", navPublish: "发布", navWant: "求购", navMsg: "消息", navMe: "我的", svc: "服务",
       search: "搜索商品、求购、服务", forYou: "猜你喜欢", wants: "求购精选", services: "服务与定制",
       sortDefault: "综合", sortNew: "最新", sortPriceAsc: "价格↑", sortPriceDesc: "价格↓", filter: "筛选",
-      catAll: "全部", catWatch: "手表", catDigital: "数码", catSecond: "二手", catAnime: "动漫周边", catHandmade: "手工", catOther: "其他",
+      catAll: "全部", catWatch: "手表", catDigital: "数码", catSecond: "二手", catAnime: "动漫周边", catHandmade: "手工", catCollect: "收藏品", catOther: "其他",
       localTitle: "同城好物", localSub: "本地自提 · 见面交易更放心", mapTip: "开启定位后，展示你附近的商品和自提点",
       wantTitle: "求购广场", wantSub: "发布你的需求，让卖家来找你", budget: "预算", urgent: "急收", replies: "人响应", wantMe: "我也要",
       msgTitle: "消息", sysNotice: "系统通知",
@@ -32,7 +32,7 @@
       pushPerm: "推送通知", pushPermSub: "聊天与交易状态提醒", permission: "权限与隐私",
       editProfile: "编辑资料", profileTitle: "个人资料", nickname: "昵称", bio: "个人简介", gender: "性别", save: "保存", saved: "资料已保存",
       male: "男", female: "女", secret: "保密", chooseAvatar: "选择头像",
-      filterTitle: "筛选", priceRange: "价格区间", min: "最低", max: "最高", condPick: "成色", shipWay: "交易方式", apply: "应用筛选", reset: "重置",
+      filterTitle: "筛选", priceRange: "价格区间", min: "最低", max: "最高", condPick: "成色", shipWay: "交易方式", brand: "品牌", apply: "应用筛选", reset: "重置",
       escrow: "担保交易", escrowSub: "确认收货后放款", inspect: "支持平台验货", autoConfirm: "7天自动确认", freeShip: "包邮",
       desc2: "商品描述", sellerInfo: "卖家信息", params: "商品参数", brand: "品牌", model: "型号", color: "颜色",
       welcomeTitle: "欢迎来到 Yardly", welcomeSub: "本地社区 · 二手闲置 · 求购与服务", start: "开始使用",
@@ -48,7 +48,7 @@
       navHome: "Home", navCity: "Nearby", navPublish: "Sell", navWant: "Wanted", navMsg: "Chats", navMe: "Me", svc: "Service",
       search: "Search items, wants, services", forYou: "For you", wants: "Wanted picks", services: "Services & custom",
       sortDefault: "Best", sortNew: "Newest", sortPriceAsc: "Price ↑", sortPriceDesc: "Price ↓", filter: "Filter",
-      catAll: "All", catWatch: "Watches", catDigital: "Electronics", catSecond: "Pre-owned", catAnime: "Anime", catHandmade: "Handmade", catOther: "Other",
+      catAll: "All", catWatch: "Watches", catDigital: "Electronics", catSecond: "Pre-owned", catAnime: "Anime", catHandmade: "Handmade", catCollect: "Collectibles", catOther: "Other",
       localTitle: "Nearby finds", localSub: "Local pickup · meet safely", mapTip: "Turn on location to see nearby items and pickup spots",
       wantTitle: "Wanted", wantSub: "Post what you need, let sellers find you", budget: "Budget", urgent: "Urgent", replies: " offers", wantMe: "I want one",
       msgTitle: "Chats", sysNotice: "System notice",
@@ -72,7 +72,7 @@
       pushPerm: "Notifications", pushPermSub: "Chat and order alerts", permission: "Permissions & privacy",
       editProfile: "Edit profile", profileTitle: "Profile", nickname: "Nickname", bio: "Bio", gender: "Gender", save: "Save", saved: "Profile saved",
       male: "Male", female: "Female", secret: "Private", chooseAvatar: "Choose avatar",
-      filterTitle: "Filter", priceRange: "Price range", min: "Min", max: "Max", condPick: "Condition", shipWay: "Delivery", apply: "Apply", reset: "Reset",
+      filterTitle: "Filter", priceRange: "Price range", min: "Min", max: "Max", condPick: "Condition", shipWay: "Delivery", brand: "Brand", apply: "Apply", reset: "Reset",
       escrow: "Escrow", escrowSub: "Funds released after confirmation", inspect: "Inspection available", autoConfirm: "Auto-confirm in 7 days", freeShip: "Free shipping",
       desc2: "Description", sellerInfo: "Seller", params: "Details", brand: "Brand", model: "Model", color: "Color",
       welcomeTitle: "Welcome to Yardly", welcomeSub: "Local community · resale · wants & services", start: "Get started",
@@ -103,6 +103,16 @@
     { id: 14, type: "service", cat: "handmade", emoji: "🧵", bg: "linear-gradient(135deg,#C7F0F8,#48B8D8)", title_zh: "手工娃衣与配饰定制", title_en: "Handmade doll clothes & accessories", desc_zh: "按尺寸和风格定制娃衣，工期 1–2 周，可先沟通设计稿。", desc_en: "Custom doll clothes by size and style, 1–2 week turnaround, design discussion first.", price: 80, cond: 1, loc_zh: "Online", loc_en: "Online", browse: 288, tags_zh: ["定制", "工期短", "先出设计"], tags_en: ["Custom", "Quick", "Design first"], seller: { name: "Nana", emoji: "🌸", color: "#E0A0C0", verified: true, brand: false, score: 5.0, sold: 33 } }
   ];
 
+  const BRAND_MAP = { 1: "Rolex", 2: "Apple", 3: "Canon", 4: "Sony", 9: "Funko", 10: "Trek", 11: "Sony", 12: "Seiko" };
+  ITEMS.push(
+    { id: 15, type: "goods", cat: "collect", subcat: "coin", emoji: "🪙", bg: "linear-gradient(135deg,#9BE0EE,#2D9BD2)", title_zh: "美国银币套装 含原装证书", title_en: "US silver coin set with original certificate", desc_zh: "收藏级银币一套，品相完好，含原装证书和收藏盒，支持验货。", desc_en: "Collector-grade silver coin set, great condition, original certificate and case. Inspection available.", price: 120, orig: 180, cond: 1, brand: "US Mint", loc_zh: "Denver, CO", loc_en: "Denver, CO", dist: "2 km", browse: 740, tags_zh: ["银币", "带证书", "收藏级"], tags_en: ["Silver", "Certified", "Collector"], seller: { name: "Cole", emoji: "🦅", color: "#5B9BD5", verified: true, brand: false, score: 4.8, sold: 13 } },
+    { id: 16, type: "goods", cat: "collect", subcat: "vinyl", emoji: "📀", bg: "linear-gradient(135deg,#8BD8E8,#238FC8)", title_zh: "黑胶唱片 经典摇滚 首版", title_en: "Classic rock vinyl, first pressing", desc_zh: "首版黑胶，盘面无明显划痕，封套保存良好，可约同城试听。", desc_en: "First pressing, clean vinyl, sleeve in good shape. Local listening available.", price: 85, orig: 120, cond: 3, brand: "Columbia", loc_zh: "Nashville, TN", loc_en: "Nashville, TN", dist: "4 km", browse: 520, tags_zh: ["黑胶", "首版", "可试听"], tags_en: ["Vinyl", "1st press", "Audition"], seller: { name: "Jade", emoji: "🎸", color: "#E08A9E", verified: true, brand: false, score: 4.9, sold: 22 } },
+    { id: 17, type: "goods", cat: "collect", subcat: "card", emoji: "⚾", bg: "linear-gradient(135deg,#9BE0EE,#2D9BD2)", title_zh: "球星卡 限量签名卡", title_en: "Limited signed sports card", desc_zh: "限量签名球星卡，已评级，带防伪壳，支持当面验卡。", desc_en: "Limited signed card, graded, with protective case. In-person check available.", price: 230, orig: 320, cond: 1, brand: "Topps", loc_zh: "Chicago, IL", loc_en: "Chicago, IL", dist: "5 km", browse: 980, tags_zh: ["限量", "签名", "已评级"], tags_en: ["Limited", "Signed", "Graded"], seller: { name: "Kai", emoji: "🏀", color: "#E0A35A", verified: true, brand: false, score: 4.7, sold: 9 } },
+    { id: 18, type: "goods", cat: "collect", subcat: "pin", emoji: "🧿", bg: "linear-gradient(135deg,#8BD8E8,#238FC8)", title_zh: "复古搪瓷徽章收藏 一组12枚", title_en: "Vintage enamel pins, set of 12", desc_zh: "复古搪瓷徽章一组 12 枚，无重复，成色自然，适合收藏和搭配。", desc_en: "Set of 12 vintage enamel pins, no duplicates, natural wear, great for collecting.", price: 45, cond: 2, loc_zh: "Portland, OR", loc_en: "Portland, OR", dist: "3 km", browse: 310, tags_zh: ["复古", "一组12枚", "无重复"], tags_en: ["Vintage", "Set of 12", "No dupes"], seller: { name: "Ivy", emoji: "🍀", color: "#58B7A6", verified: true, brand: false, score: 4.8, sold: 6 } },
+    { id: 19, type: "goods", cat: "collect", subcat: "stamp", emoji: "📮", bg: "linear-gradient(135deg,#9BE0EE,#2D9BD2)", title_zh: "老邮票合集 含稀有票", title_en: "Vintage stamp collection with rare pieces", desc_zh: "老邮票一册，含几枚稀有票，品相良好，附透明护邮袋。", desc_en: "Vintage stamp album with a few rare pieces, good condition, protective sleeves included.", price: 95, orig: 150, cond: 3, loc_zh: "Philadelphia, PA", loc_en: "Philadelphia, PA", dist: "4 km", browse: 410, tags_zh: ["老邮票", "含稀有票", "带护邮袋"], tags_en: ["Vintage", "Rare", "Sleeved"], seller: { name: "Otis", emoji: "🕊️", color: "#5B9BD5", verified: true, brand: false, score: 4.8, sold: 7 } },
+    { id: 20, type: "goods", cat: "collect", subcat: "toy", emoji: "🤖", bg: "linear-gradient(135deg,#8BD8E8,#238FC8)", title_zh: "复古铁皮机器人 可动", title_en: "Vintage tin robot, wind-up", desc_zh: "复古铁皮发条机器人，关节可动，有轻微岁月痕迹，收藏摆件。", desc_en: "Vintage wind-up tin robot, movable joints, light age wear, display piece.", price: 140, orig: 220, cond: 3, loc_zh: "Detroit, MI", loc_en: "Detroit, MI", dist: "6 km", browse: 560, tags_zh: ["铁皮", "发条", "可动"], tags_en: ["Tin", "Wind-up", "Movable"], seller: { name: "Rex", emoji: "🤖", color: "#E0A35A", verified: true, brand: false, score: 4.7, sold: 11 } }
+  );
+
   const CONVS = [
     { id: 1, name: "Leo", emoji: "🦁", color: "#35B8D6", itemId: 1, unread: 2, time: "10:24", last_zh: "可以，我周末有空，自提点见", last_en: "Sure, free this weekend, see you at the pickup spot" },
     { id: 2, name: "Mia", emoji: "🐱", color: "#7A9BE0", itemId: 2, unread: 0, time: "09:02", last_zh: "已发货，注意查收", last_en: "Shipped, please check tracking" },
@@ -119,8 +129,9 @@
     permStep: 0,
     perms: { loc: "", push: "", track: "" },
     profile: { name: "Alex Chen", avatar: "😎", bio_zh: "喜欢手表和胶片相机，同城自提优先。", bio_en: "Into watches and film cameras. Local pickup preferred.", gender: "secret", loc_zh: "San Francisco, CA", loc_en: "San Francisco, CA" },
-    homeFilter: { cat: "all", min: "", max: "", conds: [], ship: "all", sort: "default" },
+    homeFilter: { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", sort: "default" },
     wantFilter: { cat: "all" },
+    collectFilter: "all",
     orders: [
       { id: "YD20261231001", itemId: 2, status: "waitShip", time: "今天 09:12" },
       { id: "YD20261230004", itemId: 4, status: "waitRecv", time: "12-30 18:40" },
@@ -160,6 +171,42 @@
     if (s.brand) h += `<span class="badge brand">🏷 ${t("brandStore")}</span>`;
     if (s.verified) h += `<span class="badge verified">✓ ${t("verified")}</span>`;
     return h;
+  }
+
+  function brandList() {
+    const west = [
+      { v: "all", n: state.lang === "zh" ? "全部" : "All" },
+      { v: "Apple", n: "Apple" },
+      { v: "Samsung", n: "Samsung" },
+      { v: "Sony", n: state.lang === "zh" ? "索尼" : "Sony" },
+      { v: "Canon", n: state.lang === "zh" ? "佳能" : "Canon" },
+      { v: "Rolex", n: state.lang === "zh" ? "劳力士" : "Rolex" },
+      { v: "Omega", n: state.lang === "zh" ? "欧米茄" : "Omega" },
+      { v: "Seiko", n: state.lang === "zh" ? "精工" : "Seiko" },
+      { v: "Casio", n: state.lang === "zh" ? "卡西欧" : "Casio" },
+      { v: "Dyson", n: state.lang === "zh" ? "戴森" : "Dyson" },
+      { v: "Lego", n: state.lang === "zh" ? "乐高" : "Lego" },
+      { v: "Funko", n: "Funko" },
+      { v: "Nintendo", n: state.lang === "zh" ? "任天堂" : "Nintendo" },
+      { v: "Topps", n: "Topps" },
+      { v: "US Mint", n: state.lang === "zh" ? "美国铸币" : "US Mint" }
+    ];
+    if (state.lang === "zh") {
+      return west.concat([{ v: "华为", n: "华为" }, { v: "小米", n: "小米" }, { v: "OPPO", n: "OPPO" }, { v: "vivo", n: "vivo" }]);
+    }
+    return west;
+  }
+
+  function collectSubs() {
+    return [
+      { v: "all", n: t("catAll") },
+      { v: "coin", n: state.lang === "zh" ? "钱币" : "Coins" },
+      { v: "stamp", n: state.lang === "zh" ? "邮票" : "Stamps" },
+      { v: "card", n: state.lang === "zh" ? "球星卡" : "Cards" },
+      { v: "vinyl", n: state.lang === "zh" ? "黑胶" : "Vinyl" },
+      { v: "toy", n: state.lang === "zh" ? "复古玩具" : "Toys" },
+      { v: "pin", n: state.lang === "zh" ? "徽章" : "Pins" }
+    ];
   }
 
   function tags(item) {
@@ -250,6 +297,7 @@
     if (f.max !== "") list = list.filter((i) => i.price <= Number(f.max));
     if (f.conds.length) list = list.filter((i) => f.conds.includes(i.cond));
     if (f.ship === "pickup") list = list.filter((i) => i.dist);
+    if (f.brand && f.brand !== "all") list = list.filter((i) => (i.brand || BRAND_MAP[i.id]) === f.brand);
     if (f.sort === "new") list = list.slice().sort((a, b) => b.id - a.id);
     if (f.sort === "priceAsc") list = list.slice().sort((a, b) => a.price - b.price);
     if (f.sort === "priceDesc") list = list.slice().sort((a, b) => b.price - a.price);
@@ -261,6 +309,7 @@
     const goods = getHomeItems();
     const wants = ITEMS.filter((i) => i.type === "want");
     const services = ITEMS.filter((i) => i.type === "service");
+    const collect = ITEMS.filter((i) => i.type === "goods" && i.cat === "collect" && (state.collectFilter === "all" || i.subcat === state.collectFilter));
     $("#content").innerHTML = `
       <div class="searchbar" data-act="searchFocus">🔍 <span><b>${t("search")}</b></span></div>
       <div class="filterbar">
@@ -276,7 +325,12 @@
         <div class="section-title">${t("wants")} <span>›</span></div>
         <div class="feed">${wants.map(itemCard).join("")}</div>
         <div class="section-title">${t("services")} <span>›</span></div>
-        <div class="feed">${services.map(itemCard).join("")}</div>` : ""}`;
+        <div class="feed">${services.map(itemCard).join("")}</div>
+        <div class="section-title">${t("catCollect")} <span>›</span></div>
+        <div class="chips" style="padding-top:0">
+          ${collectSubs().map((s) => `<span class="pchip ${state.collectFilter === s.v ? "active" : ""}" data-collectsub="${s.v}">${s.n}</span>`).join("")}
+        </div>
+        <div class="feed">${collect.map(itemCard).join("")}</div>` : ""}`;
   }
 
   function renderCity() {
@@ -585,7 +639,7 @@
       <div style="font-size:17px;font-weight:800;margin-bottom:10px">${t("filterTitle")}</div>
       <div class="form-label">${t("catAll")}</div>
       <div class="chips" style="padding:4px 0">
-        ${["all", "watch", "digital", "second", "anime", "handmade"].map((c) => `<span class="pchip ${f.cat === c ? "active" : ""}" data-fcat="${c}">${t(c === "all" ? "catAll" : c === "watch" ? "catWatch" : c === "digital" ? "catDigital" : c === "second" ? "catSecond" : c === "anime" ? "catAnime" : "catHandmade")}</span>`).join("")}
+        ${["all", "watch", "digital", "second", "anime", "handmade", "collect"].map((c) => `<span class="pchip ${f.cat === c ? "active" : ""}" data-fcat="${c}">${t(c === "all" ? "catAll" : c === "watch" ? "catWatch" : c === "digital" ? "catDigital" : c === "second" ? "catSecond" : c === "anime" ? "catAnime" : c === "handmade" ? "catHandmade" : "catCollect")}</span>`).join("")}
       </div>
       <div class="form-label">${t("priceRange")}</div>
       <div style="display:flex;gap:10px">
@@ -601,6 +655,10 @@
         <span class="pchip ${f.ship === "all" ? "active" : ""}" data-fship="all">${t("catAll")}</span>
         <span class="pchip ${f.ship === "ship" ? "active" : ""}" data-fship="ship">${t("ship")}</span>
         <span class="pchip ${f.ship === "pickup" ? "active" : ""}" data-fship="pickup">${t("pickup")}</span>
+      </div>
+      <div class="form-label">${t("brand")}</div>
+      <div class="chips" style="padding:4px 0">
+        ${brandList().map((b) => `<span class="pchip ${f.brand === b.v ? "active" : ""}" data-fbrand="${b.v}">${b.n}</span>`).join("")}
       </div>
       <div class="modal-actions">
         <button class="btn ghost" data-act="resetFilter">${t("reset")}</button>
@@ -827,12 +885,17 @@
     const wantcat = e.target.closest("[data-wantcat]");
     if (wantcat) { state.wantFilter.cat = wantcat.dataset.wantcat; render(); return; }
 
+    const collectsub = e.target.closest("[data-collectsub]");
+    if (collectsub) { state.collectFilter = collectsub.dataset.collectsub; render(); return; }
+
     const fcat = e.target.closest("[data-fcat]");
     if (fcat) { state.homeFilter.cat = fcat.dataset.fcat; openFilterSheet(); return; }
     const fcond = e.target.closest("[data-fcond]");
     if (fcond) { const c = Number(fcond.dataset.fcond); const arr = state.homeFilter.conds; const idx = arr.indexOf(c); if (idx >= 0) arr.splice(idx, 1); else arr.push(c); openFilterSheet(); return; }
     const fship = e.target.closest("[data-fship]");
     if (fship) { state.homeFilter.ship = fship.dataset.fship; openFilterSheet(); return; }
+    const fbrand = e.target.closest("[data-fbrand]");
+    if (fbrand) { state.homeFilter.brand = fbrand.dataset.fbrand; openFilterSheet(); return; }
 
     const act = e.target.closest("[data-act]");
     if (act) {
@@ -860,7 +923,7 @@
         closeOverlays(); state.tab = "home"; state.view = "main"; render(); return;
       }
       if (a === "resetFilter") {
-        state.homeFilter = { cat: "all", min: "", max: "", conds: [], ship: "all", sort: "default" };
+        state.homeFilter = { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", sort: "default" };
         closeOverlays(); state.tab = "home"; state.view = "main"; render(); return;
       }
       if (a === "fav") { notify("vibrate"); toast("✓ " + t("favorite")); return; }
@@ -960,6 +1023,15 @@
   });
 
   $("#langToggle").addEventListener("click", () => switchLang(state.lang === "zh" ? "en" : "zh"));
+
+  function fitPhone() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const scale = Math.min(1, (w - 24) / 392, (h - 96) / 812);
+    document.documentElement.style.setProperty("--scale", Math.max(0.35, scale).toFixed(3));
+  }
+  window.addEventListener("resize", fitPhone);
+  fitPhone();
 
   render();
   startOnboarding();
