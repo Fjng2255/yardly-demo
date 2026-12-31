@@ -104,6 +104,29 @@
   ];
 
   const BRAND_MAP = { 1: "Rolex", 2: "Apple", 3: "Canon", 4: "Sony", 9: "Funko", 10: "Trek", 11: "Sony", 12: "Seiko" };
+  const CATEGORIES = [
+    { v: "phone", emoji: "📱", zh: "手机", en: "Phones", subs: ["苹果", "华为", "小米", "三星", "OPPO", "vivo"] },
+    { v: "digital", emoji: "📷", zh: "数码", en: "Digital", subs: ["相机", "耳机", "平板", "智能穿戴", "无人机"] },
+    { v: "computer", emoji: "💻", zh: "电脑办公", en: "Computers", subs: ["笔记本", "台式机", "显示器", "键鼠", "打印机"] },
+    { v: "appliance", emoji: "🧊", zh: "家用电器", en: "Appliances", subs: ["冰箱", "洗衣机", "空调", "厨房小电"] },
+    { v: "furniture", emoji: "🛋️", zh: "家具家居", en: "Furniture", subs: ["床", "沙发", "桌椅", "收纳", "灯具"] },
+    { v: "clothing", emoji: "👕", zh: "服装", en: "Clothing", subs: ["男装", "女装", "童装"] },
+    { v: "shoes", emoji: "👟", zh: "鞋靴", en: "Shoes", subs: ["运动鞋", "皮鞋", "靴子", "拖鞋"] },
+    { v: "bags", emoji: "👜", zh: "箱包配饰", en: "Bags", subs: ["包", "钱包", "手表", "珠宝", "眼镜"] },
+    { v: "beauty", emoji: "💄", zh: "美妆个护", en: "Beauty", subs: ["护肤", "彩妆", "香水", "美容仪"] },
+    { v: "baby", emoji: "🍼", zh: "母婴", en: "Baby", subs: ["婴儿用品", "玩具", "童车", "孕产"] },
+    { v: "toy", emoji: "🧸", zh: "玩具乐器", en: "Toys & music", subs: ["积木", "模型", "乐器", "毛绒"] },
+    { v: "pet", emoji: "🐶", zh: "宠物用品", en: "Pet", subs: ["狗", "猫", "水族", "小宠"] },
+    { v: "sports", emoji: "🏀", zh: "运动户外", en: "Sports", subs: ["健身", "骑行", "露营", "球类"] },
+    { v: "car", emoji: "🚗", zh: "汽车用品", en: "Auto", subs: ["车品", "轮胎", "车载电子", "摩托"] },
+    { v: "books", emoji: "📚", zh: "图书音像", en: "Books", subs: ["图书", "教材", "音像"] },
+    { v: "game", emoji: "🎮", zh: "游戏", en: "Gaming", subs: ["主机", "掌机", "卡带", "账号"] },
+    { v: "anime", emoji: "🎌", zh: "动漫周边", en: "Anime", subs: ["手办", "模型", "周边", "同人"] },
+    { v: "collect", emoji: "🪙", zh: "收藏品", en: "Collectibles", subs: ["钱币", "邮票", "球星卡", "黑胶", "徽章"] },
+    { v: "ticket", emoji: "🎫", zh: "票务", en: "Tickets", subs: ["演出票", "电影票", "优惠券"] },
+    { v: "service", emoji: "🛠️", zh: "服务技能", en: "Services", subs: ["维修", "设计", "跑腿", "摄影", "定制"] },
+    { v: "other", emoji: "📦", zh: "其他", en: "Other", subs: ["暂无法归类"] }
+  ];
   const ITEM_FLAGS = {
     1: { inspect: true, freeShip: false },
     2: { inspect: false, freeShip: true },
@@ -144,6 +167,8 @@
     itemId: null,
     convId: null,
     query: "",
+    history: [],
+    following: false,
     onboarded: false,
     permStep: 0,
     perms: { loc: "", push: "", track: "" },
@@ -312,6 +337,10 @@
     if (state.view === "search") return renderSearch();
     if (state.view === "wallet") return renderWallet();
     if (state.view === "dashboard") return renderDashboard();
+    if (state.view === "categories") return renderCategories();
+    if (state.view === "history") return renderHistory();
+    if (state.view === "reviews") return renderReviews();
+    if (state.view === "verify") return renderVerify();
     renderNav();
     if (state.tab === "home") renderHome();
     else if (state.tab === "city") renderCity();
@@ -347,6 +376,10 @@
     const collect = ITEMS.filter((i) => i.type === "goods" && i.cat === "collect" && (state.collectFilter === "all" || i.subcat === state.collectFilter));
     $("#content").innerHTML = `
       <div class="searchbar" data-act="searchFocus">🔍 <span><b>${t("search")}</b></span></div>
+      <div class="diamond">
+        ${CATEGORIES.slice(0, 8).map((c) => `<div class="diamond-item" data-catopen="${c.v}"><div class="diamond-ico">${c.emoji}</div><div>${state.lang === "zh" ? c.zh : c.en}</div></div>`).join("")}
+        <div class="diamond-item" data-catopen="all"><div class="diamond-ico">🧭</div><div>${state.lang === "zh" ? "全部分类" : "All"}</div></div>
+      </div>
       <div class="filterbar">
         <span class="pchip ${state.homeFilter.sort === "default" ? "active" : ""}" data-sort="default">${t("sortDefault")}</span>
         <span class="pchip ${state.homeFilter.sort === "new" ? "active" : ""}" data-sort="new">${t("sortNew")}</span>
@@ -453,6 +486,9 @@
           ["🔍", t("myWant"), "", "wantTab"],
           ["🎭", t("myService"), "", "serviceTab"],
           ["🏷", t("brandAuth"), t("brandStore"), "brand"],
+          ["🕘", state.lang === "zh" ? "浏览历史" : "Browse history", "", "history"],
+          ["⭐", state.lang === "zh" ? "我的评价" : "My reviews", "", "reviews"],
+          ["🛡", state.lang === "zh" ? "认证中心" : "Verification", "", "verify"],
           ["💰", state.lang === "zh" ? "钱包与账单" : "Wallet & billing", "", "wallet"],
           ["📊", state.lang === "zh" ? "卖家数据看板" : "Seller dashboard", "", "dashboard"],
           ["⚙️", t("settings"), "", "settings"]
@@ -504,6 +540,7 @@
       <div class="actions">
         <button class="btn ghost" data-act="fav">☆ ${t("favorite")}</button>
         <button class="btn warm" data-act="wantIt">💬 ${t("wantIt")}</button>
+        ${item.type === "goods" ? `<button class="btn ghost" data-act="offer">✏️ ${state.lang === "zh" ? "出价" : "Offer"}</button>` : ""}
         ${item.type === "want" ? `<button class="btn primary" data-act="respond">${t("wantMe")}</button>` : `<button class="btn primary" data-act="buy">${t("buyNow")}</button>`}
       </div>`;
     $("#content").innerHTML = `
@@ -522,7 +559,7 @@
               <div class="seller-name">${item.seller.name} ${sellerBadges(item.seller)}</div>
               <div class="seller-sub">${t("credit")} ${item.seller.score} · ${t("sold")} ${item.seller.sold}</div>
             </div>
-            <button class="btn ghost" style="padding:8px 12px">+</button>
+            <button class="btn ghost" style="padding:8px 12px" data-act="follow">${state.following ? "✓" : "+"} ${state.lang === "zh" ? "关注" : "Follow"}</button>
           </div>
         </div>
         <div class="section-title">${t("desc2")}</div>
@@ -530,6 +567,7 @@
         <div class="section-title">${t("escrow")}</div>
         <div class="card" style="font-size:12.5px;color:var(--ink-2);line-height:1.8">
           🛡 ${t("escrowSub")}<br>🔁 ${t("autoConfirm")}${item.type === "goods" ? `<br>🔍 ${t("inspect")}` : ""}${item.dist ? `<br>🤝 ${t("pickup")}` : `<br>🚚 ${t("freeShip")}`}
+          ${ITEM_FLAGS[item.id] && ITEM_FLAGS[item.id].inspect ? `<button class="btn primary block" style="margin-top:10px" data-act="inspect">🔍 ${state.lang === "zh" ? "申请验货" : "Request inspection"}</button>` : ""}
         </div>
       </div>`;
   }
@@ -551,6 +589,7 @@
           <div style="flex:1"><div style="font-weight:800">98%</div><div style="font-size:11px;color:var(--ink-2)">${t("goodRate")}</div></div>
           <div style="flex:1"><div style="font-weight:800">${s.sold}</div><div style="font-size:11px;color:var(--ink-2)">${t("sold")}</div></div>
         </div>
+        <button class="btn ${state.following ? "ghost" : "primary"} block" style="margin-top:12px" data-act="follow">${state.following ? "✓ " : "+ "}${state.lang === "zh" ? "关注卖家" : "Follow"}</button>
       </div>
       <div class="section-title">${state.lang === "zh" ? "在售商品" : "Active listings"} <span>${own.length}</span></div>
       <div class="feed">${own.map(itemCard).join("")}</div>`;
@@ -576,7 +615,7 @@
       </div>`;
     const input = document.createElement("div");
     input.className = "chat-input";
-    input.innerHTML = `<button class="send" id="chatVoice" style="background:#F0F6FA;color:var(--ink)">🎤</button><input id="chatText" placeholder="${t("chatInput")}"><button class="send" id="chatSend">➤</button>`;
+    input.innerHTML = `<button class="send" id="chatImage" style="background:#F0F6FA;color:var(--ink)">🖼</button><button class="send" id="chatVoice" style="background:#F0F6FA;color:var(--ink)">🎤</button><input id="chatText" placeholder="${t("chatInput")}"><button class="send" id="chatSend">➤</button>`;
     $("#content").appendChild(input);
     const quick = document.createElement("div");
     quick.className = "quick";
@@ -602,6 +641,8 @@
             <div class="product-mini" style="margin-top:10px"><div class="thumb" style="background:${item.bg}">${item.emoji}</div><div style="flex:1"><div style="font-weight:700;font-size:13px">${esc(state.lang === "zh" ? item.title_zh : item.title_en)}</div><div style="color:var(--c3);font-weight:800;margin-top:3px">${price(item.price)}</div></div></div>
             ${o.status === "waitRecv" ? `<div class="row-sub" style="margin-top:8px;color:var(--c3);font-weight:700;cursor:pointer" data-track="${o.id}">📦 ${t("trackTitle")} ›</div>` : ""}
             <button class="btn primary block" style="margin-top:10px" data-order="${o.id}" data-status="${status}">${t(btn)}</button>
+            ${o.status === "waitRecv" || o.status === "waitReview" ? `<button class="btn ghost block" style="margin-top:8px" data-act="aftersale">${state.lang === "zh" ? "申请售后" : "After-sale"}</button>` : ""}
+            ${o.status === "waitReview" ? `<button class="btn ghost block" style="margin-top:8px" data-act="followReview">✏️ ${state.lang === "zh" ? "追评" : "Follow-up review"}</button>` : ""}
           </div>`;
         }).join("")}
       </div>`;
@@ -671,6 +712,61 @@
       input.addEventListener("input", () => { state.query = input.value; renderSearch(); });
       input.focus();
     }
+  }
+
+  function renderCategories() {
+    renderHeader(state.lang === "zh" ? "全部分类" : "All categories", { back: true });
+    $("#bottomnav").innerHTML = "";
+    $("#content").innerHTML = `
+      <div class="feed" style="grid-template-columns:1fr">
+        ${CATEGORIES.map((c) => `
+          <div class="card" style="margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:10px"><div class="row-ico" style="background:#EAF6FC">${c.emoji}</div><div class="row-main">${state.lang === "zh" ? c.zh : c.en}</div></div>
+            <div class="tags" style="margin-top:8px">${c.subs.map((s) => `<span data-subcat="${c.v}:${s}">${s}</span>`).join("")}</div>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  function renderHistory() {
+    renderHeader(state.lang === "zh" ? "浏览历史" : "Browse history", { back: true });
+    $("#bottomnav").innerHTML = "";
+    const items = state.history.map(itemById).filter(Boolean);
+    $("#content").innerHTML = `
+      <div class="section-title">${state.lang === "zh" ? "最近看过" : "Recently viewed"} <span>${items.length}</span></div>
+      ${items.length ? `<div class="feed">${items.map(itemCard).join("")}</div>` : `<div class="empty">${t("noResult")}</div>`}`;
+  }
+
+  function renderReviews() {
+    renderHeader(state.lang === "zh" ? "我的评价" : "My reviews", { back: true });
+    $("#bottomnav").innerHTML = "";
+    $("#content").innerHTML = `
+      <div class="seg" style="margin:8px 0 12px"><span class="on">${state.lang === "zh" ? "收到的评价" : "Received"}</span><span>${state.lang === "zh" ? "发出的评价" : "Given"}</span></div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="conv"><div class="avatar" style="background:#35B8D6">🦁</div><div class="conv-main"><div class="conv-name">Leo</div><div class="conv-msg">${state.lang === "zh" ? "描述相符，发货很快，沟通顺畅。" : "As described, fast shipping, great communication."}</div><div class="stars" style="font-size:16px">★★★★★</div></div></div>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="conv"><div class="avatar" style="background:#7A9BE0">🐱</div><div class="conv-main"><div class="conv-name">Mia</div><div class="conv-msg">${state.lang === "zh" ? "卖家耐心，包装很仔细。" : "Patient seller, careful packing."}</div><div class="stars" style="font-size:16px">★★★★★</div></div></div>
+      </div>
+      <div class="card">
+        <div class="conv"><div class="avatar" style="background:#58B7A6">🐻</div><div class="conv-main"><div class="conv-name">Sam</div><div class="conv-msg">${state.lang === "zh" ? "东西和描述一致，推荐。" : "Item matched description, recommended."}</div><div class="stars" style="font-size:16px">★★★★☆</div></div></div>
+      </div>`;
+  }
+
+  function renderVerify() {
+    renderHeader(state.lang === "zh" ? "认证中心" : "Verification", { back: true });
+    $("#bottomnav").innerHTML = "";
+    const rows = [
+      ["✅", state.lang === "zh" ? "邮箱认证" : "Email", state.lang === "zh" ? "已认证" : "Verified", "done"],
+      ["🪪", state.lang === "zh" ? "实名认证" : "ID verification", state.lang === "zh" ? "去认证" : "Verify", "todo"],
+      ["🏷", t("brandAuth"), state.lang === "zh" ? "去申请" : "Apply", "todo"],
+      ["⭐", t("star"), state.lang === "zh" ? "去申请" : "Apply", "todo"],
+      ["🌟", t("celebrity"), state.lang === "zh" ? "暂未开放" : "Closed", "no"]
+    ];
+    $("#content").innerHTML = `
+      <div class="section-title">${state.lang === "zh" ? "我的认证" : "My verification"}</div>
+      <div class="card">
+        ${rows.map(([ico, main, sub, st]) => `<div class="row"><div class="row-left"><div class="row-ico">${ico}</div><div><div class="row-main">${main}</div><div class="row-sub">${sub}</div></div></div><div class="row-right" style="color:${st === "done" ? "var(--green)" : st === "no" ? "var(--ink-2)" : "var(--c3)"}">${sub}</div></div>`).join("")}
+      </div>`;
   }
 
   function renderSettings() {
@@ -820,6 +916,54 @@
       </div>`;
   }
 
+  function openOfferModal(itemId) {
+    const item = itemById(itemId);
+    closeOverlays();
+    $("#overlay").hidden = false;
+    $("#modal").hidden = false;
+    $("#modal").innerHTML = `
+      <div class="modal-box">
+        <div class="modal-title">${state.lang === "zh" ? "向卖家出价" : "Make an offer"}</div>
+        <div class="modal-sub">${esc(state.lang === "zh" ? item.title_zh : item.title_en)}</div>
+        <div class="form-label">${state.lang === "zh" ? "你的出价（美元）" : "Your offer (USD)"}</div>
+        <input class="input" id="offerPrice" value="${Math.round(item.price * 0.9)}">
+        <div class="modal-sub" style="margin-top:8px">${state.lang === "zh" ? "卖家接受后生成订单" : "Order is created if the seller accepts"}</div>
+        <button class="btn primary block" style="margin-top:14px" data-offersubmit="${item.id}">${state.lang === "zh" ? "发送出价" : "Send offer"}</button>
+      </div>`;
+  }
+
+  function openInspectModal(itemId) {
+    closeOverlays();
+    $("#overlay").hidden = false;
+    $("#modal").hidden = false;
+    const steps = state.lang === "zh"
+      ? [["寄验货中心", "卖家将商品寄往平台验货中心"], ["平台鉴定", "鉴定真伪并拍摄高清图"], ["出具报告", "生成验货报告"], ["寄给买家", "买家确认后放款"]]
+      : [["Ship to center", "Seller ships to inspection center"], ["Authenticate", "Verify and photograph"], ["Report", "Generate inspection report"], ["Deliver", "Release after buyer confirms"]];
+    $("#modal").innerHTML = `
+      <div class="modal-box">
+        <div class="modal-title">${state.lang === "zh" ? "验货宝 · 平台验货" : "Inspection service"}</div>
+        <div class="modal-sub">${state.lang === "zh" ? "高价值商品先验货再成交，防止调包" : "Inspect before deal, prevents swapping"}</div>
+        <div style="margin-top:14px">${steps.map((s, i) => `<div style="display:flex;gap:10px;padding-bottom:12px"><div style="width:18px;height:18px;border-radius:50%;background:var(--c3);color:#fff;display:grid;place-items:center;font-size:11px">${i + 1}</div><div><div style="font-weight:700;font-size:13px">${s[0]}</div><div style="color:var(--ink-2);font-size:12px;margin-top:2px">${s[1]}</div></div></div>`).join("")}</div>
+        <button class="btn primary block" data-inspectgo="${itemId}">${state.lang === "zh" ? "申请验货" : "Request inspection"}</button>
+      </div>`;
+  }
+
+  function openAftersaleModal() {
+    closeOverlays();
+    $("#overlay").hidden = false;
+    $("#modal").hidden = false;
+    $("#modal").innerHTML = `
+      <div class="modal-box">
+        <div class="modal-title">${state.lang === "zh" ? "申请售后" : "After-sale request"}</div>
+        <div class="modal-sub">${state.lang === "zh" ? "选择售后类型，协商不成可申请平台仲裁" : "Choose a type; escalate to arbitration if needed"}</div>
+        <div class="card" style="margin-top:14px">
+          <div class="row" data-aftersale="refund"><div class="row-left"><div class="row-ico">💰</div><div><div class="row-main">${state.lang === "zh" ? "仅退款" : "Refund only"}</div><div class="row-sub">${state.lang === "zh" ? "未收到货或卖家同意" : "Not received or seller agreed"}</div></div></div><div class="row-right">›</div></div>
+          <div class="row" data-aftersale="return"><div class="row-left"><div class="row-ico">📦</div><div><div class="row-main">${state.lang === "zh" ? "退货退款" : "Return & refund"}</div><div class="row-sub">${state.lang === "zh" ? "寄回商品后退款" : "Refund after return"}</div></div></div><div class="row-right">›</div></div>
+          <div class="row" data-aftersale="arbitrate"><div class="row-left"><div class="row-ico">⚖️</div><div><div class="row-main">${state.lang === "zh" ? "申请平台仲裁" : "Request arbitration"}</div><div class="row-sub">${state.lang === "zh" ? "客服介入处理" : "Platform support steps in"}</div></div></div><div class="row-right">›</div></div>
+        </div>
+      </div>`;
+  }
+
   function openReviewModal(orderId) {
     closeOverlays();
     $("#overlay").hidden = false;
@@ -952,6 +1096,27 @@
             <button class="btn primary" data-perm="track" data-permval="allow">${t("allow")}</button>
           </div>
         </div>`;
+    } else if (step === 3) {
+      $("#modal").innerHTML = `
+        <div class="modal-box">
+          <div style="text-align:center;font-size:38px">🐟</div>
+          <div class="modal-title">Yardly</div>
+          <div class="modal-sub">${state.lang === "zh" ? "登录后开始买卖" : "Log in to start buying and selling"}</div>
+          <div class="seg" style="margin-top:14px">
+            <span class="on" data-authtab="login">${state.lang === "zh" ? "登录" : "Log in"}</span>
+            <span data-authtab="register">${state.lang === "zh" ? "注册" : "Sign up"}</span>
+          </div>
+          <div class="form-label">${state.lang === "zh" ? "邮箱" : "Email"}</div>
+          <input class="input" id="authEmail" placeholder="name@example.com">
+          <div class="form-label">${state.lang === "zh" ? "密码" : "Password"}</div>
+          <input class="input" id="authPwd" type="password" placeholder="••••••••">
+          <button class="btn primary block" style="margin-top:16px" data-authgo="1">${state.lang === "zh" ? "进入 Yardly" : "Continue"}</button>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn ghost" style="flex:1"> Apple</button>
+            <button class="btn ghost" style="flex:1"> Google</button>
+          </div>
+          <div class="modal-sub" style="margin-top:10px">${state.lang === "zh" ? "支持 QQ 邮箱、Gmail、Outlook 等邮箱" : "Works with QQ Mail, Gmail, Outlook and more"}</div>
+        </div>`;
     } else {
       state.onboarded = true;
       closeOverlays();
@@ -969,6 +1134,15 @@
   document.addEventListener("click", (e) => {
     const start = e.target.closest("[data-start]");
     if (start) { state.permStep = 0; showPermStep(); return; }
+
+    const authtab = e.target.closest("[data-authtab]");
+    if (authtab) {
+      document.querySelectorAll("[data-authtab]").forEach((x) => x.classList.remove("on"));
+      authtab.classList.add("on");
+      return;
+    }
+    const authgo = e.target.closest("[data-authgo]");
+    if (authgo) { state.permStep = 4; showPermStep(); return; }
 
     const permBtn = e.target.closest("[data-perm]");
     if (permBtn && !permBtn.dataset.permval) {
@@ -1032,7 +1206,13 @@
     }
 
     const itemCardEl = e.target.closest("[data-item]");
-    if (itemCardEl) { state.itemId = Number(itemCardEl.dataset.item); state.view = "detail"; render(); return; }
+    if (itemCardEl) {
+      state.itemId = Number(itemCardEl.dataset.item);
+      state.history = [state.itemId].concat(state.history.filter((x) => x !== state.itemId)).slice(0, 12);
+      state.view = "detail";
+      render();
+      return;
+    }
 
     const convEl = e.target.closest("[data-conv]");
     if (convEl) { state.convId = Number(convEl.dataset.conv); state.view = "chat"; render(); return; }
@@ -1058,6 +1238,12 @@
 
     const searchChip = e.target.closest("[data-search]");
     if (searchChip) { state.query = searchChip.dataset.search; renderSearch(); return; }
+
+    const catOpen = e.target.closest("[data-catopen]");
+    if (catOpen) { state.view = "categories"; render(); return; }
+
+    const subcat = e.target.closest("[data-subcat]");
+    if (subcat) { toast("🏷 " + subcat.dataset.subcat.replace(":", " · ")); return; }
 
     const fcat = e.target.closest("[data-fcat]");
     if (fcat) { state.homeFilter.cat = fcat.dataset.fcat; openFilterSheet(); return; }
@@ -1115,7 +1301,25 @@
       if (a === "wantIt") { state.convId = 1; state.view = "chat"; render(); return; }
       if (a === "respond") { openPublishForm("sell"); return; }
       if (a === "buy") { openOrderModal(state.itemId); return; }
+      if (a === "offer") { openOfferModal(state.itemId); return; }
+      if (a === "follow") { state.following = !state.following; toast(state.following ? "✓ " + (state.lang === "zh" ? "已关注" : "Followed") : (state.lang === "zh" ? "已取消关注" : "Unfollowed")); if (state.view === "shop" || state.view === "detail") render(); return; }
+      if (a === "followReview") { openReviewModal("YD20261228009"); return; }
+      if (a === "inspect") { openInspectModal(state.itemId); return; }
+      if (a === "aftersale") { openAftersaleModal(); return; }
       if (a === "shop") { state.view = "shop"; render(); return; }
+    }
+
+    const offerSubmit = e.target.closest("[data-offersubmit]");
+    if (offerSubmit) { closeOverlays(); notify("sound"); toast("✓ " + (state.lang === "zh" ? "出价已发送，等待卖家回复" : "Offer sent, waiting for seller")); return; }
+
+    const inspectGo = e.target.closest("[data-inspectgo]");
+    if (inspectGo) { closeOverlays(); toast("✓ " + (state.lang === "zh" ? "已提交验货申请" : "Inspection requested")); return; }
+
+    const aftersale = e.target.closest("[data-aftersale]");
+    if (aftersale) {
+      closeOverlays();
+      toast("✓ " + (state.lang === "zh" ? "售后申请已提交，进入协商" : "Request submitted, entering negotiation"));
+      return;
     }
 
     const track = e.target.closest("[data-track]");
@@ -1148,6 +1352,9 @@
       if (r === "orders") { state.view = "orders"; render(); return; }
       if (r === "fav") { state.view = "fav"; render(); return; }
       if (r === "settings") { state.view = "settings"; render(); return; }
+      if (r === "history") { state.view = "history"; render(); return; }
+      if (r === "reviews") { state.view = "reviews"; render(); return; }
+      if (r === "verify") { state.view = "verify"; render(); return; }
       if (r === "lang") { switchLang(state.lang === "zh" ? "en" : "zh"); return; }
       if (r === "wantTab" || r === "serviceTab") { state.tab = "want"; state.view = "main"; render(); return; }
       if (r === "brand") { toast("🏷 " + t("brandAuth")); return; }
@@ -1209,7 +1416,41 @@
     }
 
     const voice = e.target.closest("#chatVoice");
-    if (voice) { notify("sound"); toast("🎤 " + (state.lang === "zh" ? "语音消息（演示）" : "Voice message (demo)")); return; }
+    if (voice) {
+      const body = $("#content");
+      const quickEl = body.querySelector(".quick");
+      const b = document.createElement("div");
+      b.className = "bubble out";
+      b.innerHTML = "🎤 0:03";
+      body.insertBefore(b, quickEl);
+      notify("sound");
+      toast("🎤 " + (state.lang === "zh" ? "语音消息已发送" : "Voice message sent"));
+      return;
+    }
+
+    const imgBtn = e.target.closest("#chatImage");
+    if (imgBtn) {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "image/*";
+      inp.onchange = () => {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const body = $("#content");
+          const quickEl = body.querySelector(".quick");
+          const b = document.createElement("div");
+          b.className = "bubble out";
+          b.innerHTML = `<img src="${r.result}" style="width:150px;border-radius:10px;display:block">`;
+          body.insertBefore(b, quickEl);
+          notify("sound");
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+      return;
+    }
 
     const tag = e.target.closest(".tag-pick span");
     if (tag) { tag.classList.toggle("on"); }

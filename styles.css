@@ -176,6 +176,10 @@ body { padding: 0 20px 40px; }
 .filterbar .filter-chip { color: var(--c3); border-color: #B9E4F0; background: #F0FAFD; }
 .empty { text-align: center; color: var(--ink-2); font-size: 13px; padding: 28px 0; }
 
+.diamond { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 10px 0 2px; }
+.diamond-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-2); cursor: pointer; }
+.diamond-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 23px; background: #fff; border: 1px solid var(--line); }
+
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { background: #F0F6FA; border-radius: 8px; padding: 5px 8px; font-size: 11px; color: var(--ink-2); }
 
