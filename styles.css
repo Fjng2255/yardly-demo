@@ -26,6 +26,10 @@ html, body {
 
 body { padding: 0 20px 40px; }
 
+body.mobile { padding: 0; overflow: hidden; }
+body.mobile .topbar { display: none; }
+body.mobile .stage { margin: 0 auto; }
+
 .topbar {
   max-width: 1120px;
   margin: 0 auto;

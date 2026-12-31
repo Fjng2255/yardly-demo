@@ -397,13 +397,12 @@
   }
 
   function renderHome() {
-    renderHeader("Yardly", { right: `<span style="font-size:18px">🔔</span>` });
+    renderHeader(`<div class="searchbar" style="flex:1;margin:0" data-act="searchFocus">🔍 <span><b>${t("search")}</b></span></div>`, { raw: true, right: `<span style="font-size:18px">📷</span><span style="font-size:18px">🔔</span>` });
     const goods = getHomeItems();
     const wants = ITEMS.filter((i) => i.type === "want");
     const services = ITEMS.filter((i) => i.type === "service");
     const collect = ITEMS.filter((i) => i.type === "goods" && i.cat === "collect" && (state.collectFilter === "all" || i.subcat === state.collectFilter));
     $("#content").innerHTML = `
-      <div class="searchbar" data-act="searchFocus">🔍 <span><b>${t("search")}</b></span></div>
       <div class="diamond">
         ${GOOFISH_CATS.slice(0, 8).map((c) => `<div class="diamond-item" data-catopen="${c.v}"><div class="diamond-ico">${c.emoji}</div><div>${state.lang === "zh" ? c.zh : c.en}</div></div>`).join("")}
         <div class="diamond-item" data-catopen="all"><div class="diamond-ico">🧭</div><div>${state.lang === "zh" ? "全部分类" : "All"}</div></div>
@@ -1515,12 +1514,21 @@
   $("#langToggle").addEventListener("click", () => switchLang(state.lang === "zh" ? "en" : "zh"));
 
   function fitPhone() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const scale = Math.min(1, (w - 24) / 392, (h - 96) / 812);
-    document.documentElement.style.setProperty("--scale", Math.max(0.35, scale).toFixed(3));
+    const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    const mobile = w < 700 || ("ontouchstart" in window && w < 980);
+    if (mobile) {
+      document.body.classList.add("mobile");
+      const scale = Math.min(w / 392, h / 812);
+      document.documentElement.style.setProperty("--scale", scale.toFixed(4));
+    } else {
+      document.body.classList.remove("mobile");
+      const scale = Math.min(1, (w - 24) / 392, (h - 96) / 812);
+      document.documentElement.style.setProperty("--scale", Math.max(0.35, scale).toFixed(3));
+    }
   }
   window.addEventListener("resize", fitPhone);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fitPhone);
   fitPhone();
 
   render();
