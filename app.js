@@ -6,13 +6,13 @@
   const I18N = {
     zh: {
       navHome: "首页", navCity: "同城", navPublish: "发布", navWant: "求购", navMsg: "消息", navMe: "我的", svc: "服务",
-      search: "搜索商品、求购、服务", forYou: "猜你喜欢", wants: "求购精选", services: "服务与定制",
+      search: "搜索商品、求购、服务", forYou: "猜你喜欢", wants: "求购精选", services: "服务与定制", searchHistory: "搜索历史", hotSearch: "热门搜索", imgSearch: "图搜", voiceSearch: "语音", searchResults: "搜索结果", clear: "清空", noResult: "没有找到相关商品",
       sortDefault: "综合", sortNew: "最新", sortPriceAsc: "价格↑", sortPriceDesc: "价格↓", filter: "筛选",
       catAll: "全部", catWatch: "手表", catDigital: "数码", catSecond: "二手", catAnime: "动漫周边", catHandmade: "手工", catCollect: "收藏品", catOther: "其他",
       localTitle: "同城好物", localSub: "本地自提 · 见面交易更放心", mapTip: "开启定位后，展示你附近的商品和自提点",
       wantTitle: "求购广场", wantSub: "发布你的需求，让卖家来找你", budget: "预算", urgent: "急收", replies: "人响应", wantMe: "我也要",
       msgTitle: "消息", sysNotice: "系统通知",
-      meTitle: "我的", credit: "信用分", goodRate: "好评率", verified: "已验证", brandStore: "品牌店",
+      meTitle: "我的", credit: "信用分", goodRate: "好评率", verified: "已验证", brandStore: "品牌店", official: "官方认证", star: "达人认证", top: "优质卖家", celebrity: "名人认证",
       orders: "我的订单", fav: "我的收藏", myWant: "求购管理", myService: "定制服务", brandAuth: "品牌店认证", settings: "设置", help: "帮助与反馈", agreement: "隐私与用户协议",
       sold: "已售", onSale: "在售", browse: "浏览", location: "位置", condition: "成色", ship: "邮寄", pickup: "本地自提",
       condNew: "全新", condLikeNew: "几乎全新", condLight: "轻微使用", condUsed: "明显使用",
@@ -33,7 +33,7 @@
       editProfile: "编辑资料", profileTitle: "个人资料", nickname: "昵称", bio: "个人简介", gender: "性别", save: "保存", saved: "资料已保存",
       male: "男", female: "女", secret: "保密", chooseAvatar: "选择头像",
       filterTitle: "筛选", priceRange: "价格区间", min: "最低", max: "最高", condPick: "成色", shipWay: "交易方式", brand: "品牌", apply: "应用筛选", reset: "重置",
-      escrow: "担保交易", escrowSub: "确认收货后放款", inspect: "支持平台验货", autoConfirm: "7天自动确认", freeShip: "包邮",
+      escrow: "担保交易", escrowSub: "确认收货后放款", inspect: "支持平台验货", autoConfirm: "10天自动确认", freeShip: "包邮",
       desc2: "商品描述", sellerInfo: "卖家信息", params: "商品参数", brand: "品牌", model: "型号", color: "颜色",
       welcomeTitle: "欢迎来到 Yardly", welcomeSub: "本地社区 · 二手闲置 · 求购与服务", start: "开始使用",
       permLocTitle: "允许 Yardly 使用你的位置？", permLocSub: "用于展示附近商品、本地自提和发布位置。",
@@ -46,13 +46,13 @@
     },
     en: {
       navHome: "Home", navCity: "Nearby", navPublish: "Sell", navWant: "Wanted", navMsg: "Chats", navMe: "Me", svc: "Service",
-      search: "Search items, wants, services", forYou: "For you", wants: "Wanted picks", services: "Services & custom",
+      search: "Search items, wants, services", forYou: "For you", wants: "Wanted picks", services: "Services & custom", searchHistory: "Search history", hotSearch: "Trending", imgSearch: "Image", voiceSearch: "Voice", searchResults: "Results", clear: "Clear", noResult: "No matching items",
       sortDefault: "Best", sortNew: "Newest", sortPriceAsc: "Price ↑", sortPriceDesc: "Price ↓", filter: "Filter",
       catAll: "All", catWatch: "Watches", catDigital: "Electronics", catSecond: "Pre-owned", catAnime: "Anime", catHandmade: "Handmade", catCollect: "Collectibles", catOther: "Other",
       localTitle: "Nearby finds", localSub: "Local pickup · meet safely", mapTip: "Turn on location to see nearby items and pickup spots",
       wantTitle: "Wanted", wantSub: "Post what you need, let sellers find you", budget: "Budget", urgent: "Urgent", replies: " offers", wantMe: "I want one",
       msgTitle: "Chats", sysNotice: "System notice",
-      meTitle: "Me", credit: "Credit", goodRate: "Positive", verified: "Verified", brandStore: "Brand store",
+      meTitle: "Me", credit: "Credit", goodRate: "Positive", verified: "Verified", brandStore: "Brand store", official: "Official", star: "Creator", top: "Top seller", celebrity: "Celebrity",
       orders: "My orders", fav: "Favorites", myWant: "My wants", myService: "My services", brandAuth: "Brand store", settings: "Settings", help: "Help & feedback", agreement: "Privacy & terms",
       sold: "Sold", onSale: "Active", browse: "Views", location: "Location", condition: "Condition", ship: "Ship", pickup: "Pickup",
       condNew: "New", condLikeNew: "Like new", condLight: "Lightly used", condUsed: "Used",
@@ -73,7 +73,7 @@
       editProfile: "Edit profile", profileTitle: "Profile", nickname: "Nickname", bio: "Bio", gender: "Gender", save: "Save", saved: "Profile saved",
       male: "Male", female: "Female", secret: "Private", chooseAvatar: "Choose avatar",
       filterTitle: "Filter", priceRange: "Price range", min: "Min", max: "Max", condPick: "Condition", shipWay: "Delivery", brand: "Brand", apply: "Apply", reset: "Reset",
-      escrow: "Escrow", escrowSub: "Funds released after confirmation", inspect: "Inspection available", autoConfirm: "Auto-confirm in 7 days", freeShip: "Free shipping",
+      escrow: "Escrow", escrowSub: "Funds released after confirmation", inspect: "Inspection available", autoConfirm: "Auto-confirm in 10 days", freeShip: "Free shipping",
       desc2: "Description", sellerInfo: "Seller", params: "Details", brand: "Brand", model: "Model", color: "Color",
       welcomeTitle: "Welcome to Yardly", welcomeSub: "Local community · resale · wants & services", start: "Get started",
       permLocTitle: "Allow Yardly to use your location?", permLocSub: "Used to show nearby items, local pickup and your listing location.",
@@ -104,6 +104,24 @@
   ];
 
   const BRAND_MAP = { 1: "Rolex", 2: "Apple", 3: "Canon", 4: "Sony", 9: "Funko", 10: "Trek", 11: "Sony", 12: "Seiko" };
+  const ITEM_FLAGS = {
+    1: { inspect: true, freeShip: false },
+    2: { inspect: false, freeShip: true },
+    3: { inspect: true, freeShip: false },
+    4: { inspect: false, freeShip: true },
+    9: { inspect: false, freeShip: true },
+    11: { inspect: false, freeShip: true },
+    12: { inspect: true, freeShip: false },
+    15: { inspect: true, freeShip: true },
+    17: { inspect: true, freeShip: false }
+  };
+  const SELLER_BADGES = {
+    Leo: ["official"],
+    Kiki: ["star"],
+    Mia: ["top"],
+    Yuna: ["official", "star"],
+    Ava: ["top"]
+  };
   ITEMS.push(
     { id: 15, type: "goods", cat: "collect", subcat: "coin", emoji: "🪙", bg: "linear-gradient(135deg,#9BE0EE,#2D9BD2)", title_zh: "美国银币套装 含原装证书", title_en: "US silver coin set with original certificate", desc_zh: "收藏级银币一套，品相完好，含原装证书和收藏盒，支持验货。", desc_en: "Collector-grade silver coin set, great condition, original certificate and case. Inspection available.", price: 120, orig: 180, cond: 1, brand: "US Mint", loc_zh: "Denver, CO", loc_en: "Denver, CO", dist: "2 km", browse: 740, tags_zh: ["银币", "带证书", "收藏级"], tags_en: ["Silver", "Certified", "Collector"], seller: { name: "Cole", emoji: "🦅", color: "#5B9BD5", verified: true, brand: false, score: 4.8, sold: 13 } },
     { id: 16, type: "goods", cat: "collect", subcat: "vinyl", emoji: "📀", bg: "linear-gradient(135deg,#8BD8E8,#238FC8)", title_zh: "黑胶唱片 经典摇滚 首版", title_en: "Classic rock vinyl, first pressing", desc_zh: "首版黑胶，盘面无明显划痕，封套保存良好，可约同城试听。", desc_en: "First pressing, clean vinyl, sleeve in good shape. Local listening available.", price: 85, orig: 120, cond: 3, brand: "Columbia", loc_zh: "Nashville, TN", loc_en: "Nashville, TN", dist: "4 km", browse: 520, tags_zh: ["黑胶", "首版", "可试听"], tags_en: ["Vinyl", "1st press", "Audition"], seller: { name: "Jade", emoji: "🎸", color: "#E08A9E", verified: true, brand: false, score: 4.9, sold: 22 } },
@@ -125,11 +143,12 @@
     view: "main",
     itemId: null,
     convId: null,
+    query: "",
     onboarded: false,
     permStep: 0,
     perms: { loc: "", push: "", track: "" },
     profile: { name: "Alex Chen", avatar: "😎", bio_zh: "喜欢手表和胶片相机，同城自提优先。", bio_en: "Into watches and film cameras. Local pickup preferred.", gender: "secret", loc_zh: "San Francisco, CA", loc_en: "San Francisco, CA" },
-    homeFilter: { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", sort: "default" },
+    homeFilter: { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", freeShip: false, inspect: false, credit: "all", region: "all", sort: "default" },
     wantFilter: { cat: "all" },
     collectFilter: "all",
     orders: [
@@ -157,6 +176,11 @@
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   }
 
+  function avatarHtml(av) {
+    if (av && String(av).startsWith("data:")) return `<img src="${av}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">`;
+    return av;
+  }
+
   function itemById(id) { return ITEMS.find((i) => i.id === id); }
   function convById(id) { return CONVS.find((c) => c.id === id); }
 
@@ -170,6 +194,10 @@
     let h = "";
     if (s.brand) h += `<span class="badge brand">🏷 ${t("brandStore")}</span>`;
     if (s.verified) h += `<span class="badge verified">✓ ${t("verified")}</span>`;
+    const extra = SELLER_BADGES[s.name] || [];
+    if (extra.includes("official")) h += `<span class="badge trust" style="background:#EEF7FF;color:#1478C9">🏛 ${t("official")}</span>`;
+    if (extra.includes("star")) h += `<span class="badge trust" style="background:#FFF3F8;color:#D65B8A">⭐ ${t("star")}</span>`;
+    if (extra.includes("top")) h += `<span class="badge trust" style="background:#FFF8E8;color:#C8881A">🏆 ${t("top")}</span>`;
     return h;
   }
 
@@ -281,6 +309,9 @@
     if (state.view === "settings") return renderSettings();
     if (state.view === "fav") return renderFav();
     if (state.view === "profile") return renderProfile();
+    if (state.view === "search") return renderSearch();
+    if (state.view === "wallet") return renderWallet();
+    if (state.view === "dashboard") return renderDashboard();
     renderNav();
     if (state.tab === "home") renderHome();
     else if (state.tab === "city") renderCity();
@@ -298,6 +329,10 @@
     if (f.conds.length) list = list.filter((i) => f.conds.includes(i.cond));
     if (f.ship === "pickup") list = list.filter((i) => i.dist);
     if (f.brand && f.brand !== "all") list = list.filter((i) => (i.brand || BRAND_MAP[i.id]) === f.brand);
+    if (f.freeShip) list = list.filter((i) => (ITEM_FLAGS[i.id] && ITEM_FLAGS[i.id].freeShip) || i.dist);
+    if (f.inspect) list = list.filter((i) => ITEM_FLAGS[i.id] && ITEM_FLAGS[i.id].inspect);
+    if (f.credit === "good") list = list.filter((i) => i.seller.score >= 4.8);
+    if (f.region && f.region !== "all") list = list.filter((i) => (state.lang === "zh" ? i.loc_zh : i.loc_en).includes(f.region));
     if (f.sort === "new") list = list.slice().sort((a, b) => b.id - a.id);
     if (f.sort === "priceAsc") list = list.slice().sort((a, b) => a.price - b.price);
     if (f.sort === "priceDesc") list = list.slice().sort((a, b) => b.price - a.price);
@@ -374,6 +409,11 @@
   function renderMsg() {
     renderHeader(t("msgTitle"));
     $("#content").innerHTML = `
+      <div class="seg" style="margin:8px 0 10px" id="msgSeg">
+        <span class="on" data-msgseg="all">${t("catAll")}</span>
+        <span data-msgseg="buy">${state.lang === "zh" ? "买家消息" : "Buying"}</span>
+        <span data-msgseg="sell">${state.lang === "zh" ? "卖家消息" : "Selling"}</span>
+      </div>
       <div class="card" style="margin-top:8px">
         ${CONVS.map((c) => {
           const last = state.lang === "zh" ? c.last_zh : c.last_en;
@@ -384,6 +424,7 @@
               <div class="conv-msg">${esc(last)}</div>
             </div>
             ${c.unread ? `<span class="unread">${c.unread}</span>` : ""}
+            <span style="display:flex;gap:5px;font-size:12px"><span data-convact="pin" data-cid="${c.id}">📌</span><span data-convact="mute" data-cid="${c.id}">🔕</span></span>
           </div>`;
         }).join("")}
       </div>
@@ -396,7 +437,7 @@
     renderHeader(t("meTitle"), { right: `<div class="header-icon" data-act="settings">⚙️</div>` });
     $("#content").innerHTML = `
       <div class="card" style="margin-top:8px;display:flex;align-items:center;gap:12px">
-        <div class="avatar" style="width:56px;height:56px;font-size:26px;background:linear-gradient(135deg,#38D7EA,#1478C9)">${state.profile.avatar}</div>
+        <div class="avatar" style="width:56px;height:56px;font-size:26px;background:linear-gradient(135deg,#38D7EA,#1478C9);overflow:hidden">${avatarHtml(state.profile.avatar)}</div>
         <div style="flex:1">
           <div style="font-weight:800;font-size:16px">${esc(state.profile.name)}</div>
           <div style="display:flex;gap:6px;margin-top:5px">${sellerBadges({ verified: true, brand: true })}</div>
@@ -412,6 +453,8 @@
           ["🔍", t("myWant"), "", "wantTab"],
           ["🎭", t("myService"), "", "serviceTab"],
           ["🏷", t("brandAuth"), t("brandStore"), "brand"],
+          ["💰", state.lang === "zh" ? "钱包与账单" : "Wallet & billing", "", "wallet"],
+          ["📊", state.lang === "zh" ? "卖家数据看板" : "Seller dashboard", "", "dashboard"],
           ["⚙️", t("settings"), "", "settings"]
         ].map(([ico, main, sub, act]) => `
           <div class="row" data-row="${act}">
@@ -431,7 +474,7 @@
     $("#bottomnav").innerHTML = "";
     $("#content").innerHTML = `
       <div class="card" style="margin-top:8px;text-align:center">
-        <div class="avatar" style="width:76px;height:76px;font-size:34px;margin:0 auto;background:linear-gradient(135deg,#38D7EA,#1478C9)" data-act="pickAvatar">${p.avatar}</div>
+        <div class="avatar" style="width:76px;height:76px;font-size:34px;margin:0 auto;background:linear-gradient(135deg,#38D7EA,#1478C9);overflow:hidden" data-act="pickAvatar">${avatarHtml(p.avatar)}</div>
         <div class="row-sub" style="margin-top:6px">${t("chooseAvatar")}</div>
       </div>
       <div class="form-label">${t("nickname")}</div>
@@ -523,17 +566,17 @@
     const msgs = [
       { dir: "sys", text: state.lang === "zh" ? "你们已就商品开始沟通，交易请走平台担保" : "You started chatting about this item. Always trade with escrow." },
       { dir: "in", text: state.lang === "zh" ? "还在，有什么想问的？" : "Yes, still available. What would you like to know?" },
-      { dir: "out", text: state.lang === "zh" ? "最低多少？" : "What's your best price?" },
+      { dir: "out", text: state.lang === "zh" ? "最低多少？" : "What's your best price?", read: true },
       { dir: "in", text: state.lang === "zh" ? "可以小刀，你开个价" : "Open to offers, make me an offer" }
     ];
     $("#content").innerHTML = `
       <div class="chat-body">
         ${item ? `<div class="product-mini" data-item="${item.id}"><div class="thumb" style="background:${item.bg}">${item.emoji}</div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13px">${esc(title)}</div><div style="color:var(--c3);font-weight:800;margin-top:3px">${price(item.price)}</div></div></div>` : ""}
-        ${msgs.map((m) => `<div class="bubble ${m.dir === "sys" ? "sys" : m.dir}">${m.text}</div>`).join("")}
+        ${msgs.map((m) => `<div>${m.read ? `<div class="row-sub" style="text-align:right;font-size:10px;color:#A7B9C8;margin:-4px 2px 2px">${state.lang === "zh" ? "已读" : "Read"}</div>` : ""}<div class="bubble ${m.dir === "sys" ? "sys" : m.dir}">${m.text}</div></div>`).join("")}
       </div>`;
     const input = document.createElement("div");
     input.className = "chat-input";
-    input.innerHTML = `<input id="chatText" placeholder="${t("chatInput")}"><button class="send" id="chatSend">➤</button>`;
+    input.innerHTML = `<button class="send" id="chatVoice" style="background:#F0F6FA;color:var(--ink)">🎤</button><input id="chatText" placeholder="${t("chatInput")}"><button class="send" id="chatSend">➤</button>`;
     $("#content").appendChild(input);
     const quick = document.createElement("div");
     quick.className = "quick";
@@ -569,6 +612,67 @@
     $("#content").innerHTML = `<div class="section-title">${t("fav")}</div><div class="feed">${ITEMS.slice(0, 6).map(itemCard).join("")}</div>`;
   }
 
+  function renderWallet() {
+    renderHeader(state.lang === "zh" ? "钱包与账单" : "Wallet & billing", { back: true });
+    $("#bottomnav").innerHTML = "";
+    $("#content").innerHTML = `
+      <div class="card" style="margin-top:8px;text-align:center;background:linear-gradient(135deg,#38D7EA,#1478C9);color:#fff;border:0">
+        <div style="font-size:12px;opacity:.85">${state.lang === "zh" ? "账户余额（演示）" : "Balance (demo)"}</div>
+        <div style="font-size:30px;font-weight:800;margin-top:4px">${price(1286.5)}</div>
+        <button class="btn warm" style="margin-top:12px;background:#fff;color:#1478C9">${state.lang === "zh" ? "提现" : "Withdraw"}</button>
+      </div>
+      <div class="section-title">${state.lang === "zh" ? "账单明细" : "Transactions"}</div>
+      <div class="card">
+        <div class="row"><div class="row-left"><div class="row-ico">💵</div><div class="row-main">${state.lang === "zh" ? "卖出机械腕表" : "Sold automatic watch"}</div></div><div style="color:var(--green);font-weight:700">+$3,200</div></div>
+        <div class="row"><div class="row-left"><div class="row-ico">📦</div><div class="row-main">${state.lang === "zh" ? "平台服务费（首期免费）" : "Platform fee (free now)"}</div></div><div style="color:var(--ink-2)">$0</div></div>
+        <div class="row"><div class="row-left"><div class="row-ico">💳</div><div class="row-main">${state.lang === "zh" ? "购买折叠自行车" : "Bought folding bike"}</div></div><div style="color:var(--danger)">-$190</div></div>
+      </div>`;
+  }
+
+  function renderDashboard() {
+    renderHeader(state.lang === "zh" ? "卖家数据看板" : "Seller dashboard", { back: true });
+    $("#bottomnav").innerHTML = "";
+    $("#content").innerHTML = `
+      <div class="card" style="margin-top:8px">
+        <div style="display:flex;gap:10px;text-align:center">
+          <div style="flex:1"><div style="font-weight:800;font-size:18px">1,286</div><div style="font-size:11px;color:var(--ink-2)">${state.lang === "zh" ? "曝光" : "Views"}</div></div>
+          <div style="flex:1"><div style="font-weight:800;font-size:18px">96</div><div style="font-size:11px;color:var(--ink-2)">${state.lang === "zh" ? "咨询" : "Chats"}</div></div>
+          <div style="flex:1"><div style="font-weight:800;font-size:18px">12</div><div style="font-size:11px;color:var(--ink-2)">${state.lang === "zh" ? "成交" : "Sold"}</div></div>
+        </div>
+      </div>
+      <div class="section-title">${state.lang === "zh" ? "近7天趋势" : "Last 7 days"}</div>
+      <div class="card" style="display:flex;align-items:flex-end;gap:8px;height:140px;padding:16px 12px">
+        ${[40, 55, 35, 70, 62, 88, 96].map((h) => `<div style="flex:1;background:linear-gradient(180deg,#38D7EA,#1478C9);border-radius:6px 6px 0 0;height:${h}%"></div>`).join("")}
+      </div>
+      <div class="section-title">${state.lang === "zh" ? "在售商品" : "Active listings"}</div>
+      <div class="feed">${ITEMS.filter((i) => i.type === "goods").slice(0, 4).map(itemCard).join("")}</div>`;
+  }
+
+  function renderSearch() {
+    renderHeader(t("search"), { back: true });
+    $("#bottomnav").innerHTML = "";
+    const q = state.query.trim().toLowerCase();
+    const results = q ? ITEMS.filter((i) => (state.lang === "zh" ? i.title_zh : i.title_en).toLowerCase().includes(q) || (state.lang === "zh" ? i.desc_zh : i.desc_en).toLowerCase().includes(q)) : [];
+    const hot = ["机械表", "iPhone", "黑胶", "手办", "相机"];
+    const hist = ["手表", "游戏机", "球星卡"];
+    $("#content").innerHTML = `
+      <div class="searchbar" style="margin-top:4px">
+        <input id="searchInput" class="input" style="border:0;padding:0;background:transparent" placeholder="${t("search")}" value="${esc(state.query)}">
+        <span style="display:flex;gap:8px"><span data-act="imgSearch">📷</span><span data-act="voiceSearch">🎙️</span></span>
+      </div>
+      ${q ? `<div class="section-title">${t("searchResults")} <span>${results.length}</span></div>${results.length ? `<div class="feed">${results.map(itemCard).join("")}</div>` : `<div class="empty">${t("noResult")}</div>`}` : `
+        <div class="section-title">${t("searchHistory")} <span data-act="clearHistory">${t("clear")}</span></div>
+        <div class="tags">${hist.map((x) => `<span data-search="${x}">${x}</span>`).join("")}</div>
+        <div class="section-title">${t("hotSearch")}</div>
+        <div class="tags">${hot.map((x, i) => `<span data-search="${x}">${i === 0 ? "🔥" : ""} ${x}</span>`).join("")}</div>`}
+    `;
+    const input = $("#searchInput");
+    if (input) {
+      input.addEventListener("input", () => { state.query = input.value; renderSearch(); });
+      input.focus();
+    }
+  }
+
   function renderSettings() {
     renderHeader(t("settingsTitle"), { back: true });
     const locLabel = state.perms.loc === "while" ? t("allowWhile") : state.perms.loc === "once" ? t("allowOnce") : t("dontAllow");
@@ -590,6 +694,12 @@
         <div class="row" data-perm="vibrate"><div class="row-left"><div class="row-ico">📳</div><div><div class="row-main">${t("notifVibrate")}</div><div class="row-sub">${t("notifVibrateSub")}</div></div></div><div class="switch ${state.notifVibrate ? "on" : ""}"></div></div>
         <div class="row" data-perm="loc"><div class="row-left"><div class="row-ico">📍</div><div><div class="row-main">${t("locPerm")}</div><div class="row-sub">${t("locPermSub")}</div></div></div><div class="row-right">${locLabel}</div></div>
         <div class="row" data-perm="track"><div class="row-left"><div class="row-ico">🧭</div><div><div class="row-main">${t("trackPerm")}</div><div class="row-sub">${t("trackPermSub")}</div></div></div><div class="row-right">${trackLabel}</div></div>
+      </div>
+      <div class="section-title">${state.lang === "zh" ? "通知与隐私" : "Notifications & privacy"}</div>
+      <div class="card">
+        <div class="row"><div class="row-left"><div class="row-ico">🌙</div><div><div class="row-main">${state.lang === "zh" ? "免打扰时段" : "Do not disturb"}</div><div class="row-sub">${state.lang === "zh" ? "夜间静音提醒" : "Silence at night"}</div></div></div><div class="row-right">23:00–08:00</div></div>
+        <div class="row"><div class="row-left"><div class="row-ico">📍</div><div><div class="row-main">${state.lang === "zh" ? "位置可见范围" : "Location visibility"}</div><div class="row-sub">${state.lang === "zh" ? "发布位置展示范围" : "Shown on listings"}</div></div></div><div class="row-right">${state.lang === "zh" ? "城市" : "City"}</div></div>
+        <div class="row"><div class="row-left"><div class="row-ico">👥</div><div><div class="row-main">${state.lang === "zh" ? "谁可以看我的动态" : "Who can see activity"}</div><div class="row-sub">${state.lang === "zh" ? "动态可见范围" : "Activity visibility"}</div></div></div><div class="row-right">${state.lang === "zh" ? "所有人" : "Everyone"}</div></div>
       </div>
       <div class="card" style="margin-top:10px">
         <div class="row" data-row="agreement"><div class="row-left"><div class="row-ico">🛡</div><div class="row-main">${t("agreement")}</div></div><div class="row-right">›</div></div>
@@ -625,8 +735,24 @@
         ${isWant ? `<div class="form-label">${t("budgetLabel")}</div><input class="input" placeholder="80 – 350">` : `<div class="form-label">${t("price")}</div><input class="input" placeholder="0.00">`}
         <div class="form-label">${isWant ? t("need") : isService ? t("serviceDesc") : t("desc")}</div>
         <textarea class="textarea"></textarea>
+        ${!isWant && !isService ? `
+          <div class="form-label">${t("brand")}</div>
+          <input class="input" placeholder="Apple / Rolex / Sony…">
+          <div class="form-label">${t("cond")}</div>
+          <select class="input">${[1, 2, 3, 4].map((c) => `<option>${t(["condNew", "condLikeNew", "condLight", "condUsed"][c - 1])}</option>`).join("")}</select>
+          <div class="form-label">${t("qty")}</div>
+          <input class="input" value="1">
+          <div class="form-label">${t("way")}</div>
+          <div class="chips" style="padding:4px 0"><span class="pchip active">🚚 ${t("freeShip")}</span><span class="pchip">${t("ship")}</span><span class="pchip">${t("pickup")}</span></div>
+          <div class="form-label">${t("loc")}</div>
+          <input class="input" placeholder="San Francisco, CA">
+        ` : ""}
         ${isService ? `<div class="form-label">${t("duration")}</div><input class="input" placeholder="${state.lang === "zh" ? "约 2–4 周" : "2–4 weeks"}">` : ""}
-        <button class="btn primary block" style="margin-top:18px" data-submit="${kind}">${t("submit")}</button>
+        <div class="modal-actions">
+          <button class="btn ghost" data-act="voiceDesc">🎤 ${t("voiceSearch")}</button>
+          <button class="btn ghost" data-act="draft">${state.lang === "zh" ? "存草稿" : "Save draft"}</button>
+        </div>
+        <button class="btn primary block" style="margin-top:12px" data-submit="${kind}">${t("submit")}</button>
       </div>`;
   }
 
@@ -659,6 +785,16 @@
       <div class="form-label">${t("brand")}</div>
       <div class="chips" style="padding:4px 0">
         ${brandList().map((b) => `<span class="pchip ${f.brand === b.v ? "active" : ""}" data-fbrand="${b.v}">${b.n}</span>`).join("")}
+      </div>
+      <div class="form-label">${state.lang === "zh" ? "服务与卖家" : "Service & seller"}</div>
+      <div class="chips" style="padding:4px 0">
+        <span class="pchip ${f.freeShip ? "active" : ""}" data-ffree="1">🚚 ${t("freeShip")}</span>
+        <span class="pchip ${f.inspect ? "active" : ""}" data-finspect="1">🔍 ${t("inspect")}</span>
+        <span class="pchip ${f.credit === "good" ? "active" : ""}" data-fcredit="good">⭐ ${t("goodRate")}</span>
+      </div>
+      <div class="form-label">${t("location")}</div>
+      <div class="chips" style="padding:4px 0">
+        ${["all", "CA", "NY", "WA", "TX", "OR"].map((r) => `<span class="pchip ${f.region === r ? "active" : ""}" data-fregion="${r}">${r === "all" ? t("catAll") : r}</span>`).join("")}
       </div>
       <div class="modal-actions">
         <button class="btn ghost" data-act="resetFilter">${t("reset")}</button>
@@ -731,6 +867,9 @@
     $("#sheet").innerHTML = `
       <div class="sheet-handle"></div>
       <div style="font-size:17px;font-weight:800;margin-bottom:10px">${t("chooseAvatar")}</div>
+      <div class="sheet-item" data-avatarfile="gallery"><div class="sheet-ico">🖼</div><div><div class="sheet-title">${state.lang === "zh" ? "从相册选择" : "Choose from album"}</div><div class="sheet-sub">${state.lang === "zh" ? "选择本地照片作为头像" : "Pick a local photo"}</div></div></div>
+      <div class="sheet-item" data-avatarfile="capture"><div class="sheet-ico">📷</div><div><div class="sheet-title">${state.lang === "zh" ? "拍照" : "Take a photo"}</div><div class="sheet-sub">${state.lang === "zh" ? "使用相机现拍一张" : "Use camera to take one"}</div></div></div>
+      <div class="form-label">${state.lang === "zh" ? "或选择默认头像" : "Or pick a default avatar"}</div>
       <div class="feed" style="grid-template-columns:repeat(4,1fr)">
         ${avatars.map((a) => `<div class="avatar" style="width:58px;height:58px;font-size:28px;margin:0 auto;background:linear-gradient(135deg,#38D7EA,#1478C9);cursor:pointer" data-avatar="${a}">${a}</div>`).join("")}
       </div>`;
@@ -852,6 +991,28 @@
     const avatar = e.target.closest("[data-avatar]");
     if (avatar) { state.profile.avatar = avatar.dataset.avatar; closeOverlays(); if (state.view === "profile") render(); return; }
 
+    const avatarFile = e.target.closest("[data-avatarfile]");
+    if (avatarFile) {
+      const inp = document.createElement("input");
+      inp.type = "file";
+      inp.accept = "image/*";
+      if (avatarFile.dataset.avatarfile === "capture") inp.setAttribute("capture", "user");
+      inp.onchange = () => {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          state.profile.avatar = r.result;
+          closeOverlays();
+          if (state.view === "profile") render();
+          else toast("✓ " + t("saved"));
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+      return;
+    }
+
     const gender = e.target.closest("[data-gender]");
     if (gender) {
       state.profile.gender = gender.dataset.gender;
@@ -876,6 +1037,13 @@
     const convEl = e.target.closest("[data-conv]");
     if (convEl) { state.convId = Number(convEl.dataset.conv); state.view = "chat"; render(); return; }
 
+    const convAct = e.target.closest("[data-convact]");
+    if (convAct) {
+      if (convAct.dataset.convact === "pin") toast("📌 " + (state.lang === "zh" ? "已置顶" : "Pinned"));
+      if (convAct.dataset.convact === "mute") toast("🔕 " + (state.lang === "zh" ? "已免打扰" : "Muted"));
+      return;
+    }
+
     const wantme = e.target.closest("[data-wantme]");
     if (wantme) { toast("💬 " + t("wantMe")); return; }
 
@@ -888,6 +1056,9 @@
     const collectsub = e.target.closest("[data-collectsub]");
     if (collectsub) { state.collectFilter = collectsub.dataset.collectsub; render(); return; }
 
+    const searchChip = e.target.closest("[data-search]");
+    if (searchChip) { state.query = searchChip.dataset.search; renderSearch(); return; }
+
     const fcat = e.target.closest("[data-fcat]");
     if (fcat) { state.homeFilter.cat = fcat.dataset.fcat; openFilterSheet(); return; }
     const fcond = e.target.closest("[data-fcond]");
@@ -896,6 +1067,14 @@
     if (fship) { state.homeFilter.ship = fship.dataset.fship; openFilterSheet(); return; }
     const fbrand = e.target.closest("[data-fbrand]");
     if (fbrand) { state.homeFilter.brand = fbrand.dataset.fbrand; openFilterSheet(); return; }
+    const ffree = e.target.closest("[data-ffree]");
+    if (ffree) { state.homeFilter.freeShip = !state.homeFilter.freeShip; openFilterSheet(); return; }
+    const finspect = e.target.closest("[data-finspect]");
+    if (finspect) { state.homeFilter.inspect = !state.homeFilter.inspect; openFilterSheet(); return; }
+    const fcredit = e.target.closest("[data-fcredit]");
+    if (fcredit) { state.homeFilter.credit = fcredit.dataset.fcredit; openFilterSheet(); return; }
+    const fregion = e.target.closest("[data-fregion]");
+    if (fregion) { state.homeFilter.region = fregion.dataset.fregion; openFilterSheet(); return; }
 
     const act = e.target.closest("[data-act]");
     if (act) {
@@ -904,6 +1083,12 @@
       if (a === "settings") { state.view = "settings"; render(); return; }
       if (a === "editProfile") { state.view = "profile"; render(); return; }
       if (a === "pickAvatar") { openAvatarSheet(); return; }
+      if (a === "searchFocus") { state.query = ""; state.view = "search"; render(); return; }
+      if (a === "imgSearch") { toast("📷 " + t("imgSearch")); return; }
+      if (a === "voiceSearch") { toast("🎙️ " + t("voiceSearch")); return; }
+      if (a === "clearHistory") { toast("✓ " + t("clear")); return; }
+      if (a === "voiceDesc") { notify("sound"); toast("🎤 " + (state.lang === "zh" ? "语音描述（演示）" : "Voice description (demo)")); return; }
+      if (a === "draft") { closeOverlays(); toast("✓ " + (state.lang === "zh" ? "已存草稿" : "Draft saved")); return; }
       if (a === "saveProfile") {
         const name = $("#pfName").value.trim();
         const bio = $("#pfBio").value.trim();
@@ -923,7 +1108,7 @@
         closeOverlays(); state.tab = "home"; state.view = "main"; render(); return;
       }
       if (a === "resetFilter") {
-        state.homeFilter = { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", sort: "default" };
+        state.homeFilter = { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", freeShip: false, inspect: false, credit: "all", region: "all", sort: "default" };
         closeOverlays(); state.tab = "home"; state.view = "main"; render(); return;
       }
       if (a === "fav") { notify("vibrate"); toast("✓ " + t("favorite")); return; }
@@ -989,6 +1174,13 @@
       return;
     }
 
+    const msgSeg = e.target.closest("[data-msgseg]");
+    if (msgSeg) {
+      document.querySelectorAll("[data-msgseg]").forEach((s) => s.classList.remove("on"));
+      msgSeg.classList.add("on");
+      return;
+    }
+
     const close = e.target.closest("[data-close]");
     if (close) { closeOverlays(); return; }
 
@@ -1015,6 +1207,9 @@
         }, 700);
       }
     }
+
+    const voice = e.target.closest("#chatVoice");
+    if (voice) { notify("sound"); toast("🎤 " + (state.lang === "zh" ? "语音消息（演示）" : "Voice message (demo)")); return; }
 
     const tag = e.target.closest(".tag-pick span");
     if (tag) { tag.classList.toggle("on"); }
