@@ -162,6 +162,15 @@ body { padding: 0 20px 40px; }
 }
 .pchip.active { color: #fff; background: linear-gradient(135deg, var(--c2), var(--c3)); border-color: transparent; }
 
+.filterbar { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 4px; scrollbar-width: none; }
+.filterbar::-webkit-scrollbar { display: none; }
+.filterbar .pchip { padding: 7px 12px; font-size: 12.5px; }
+.filterbar .filter-chip { color: var(--c3); border-color: #B9E4F0; background: #F0FAFD; }
+.empty { text-align: center; color: var(--ink-2); font-size: 13px; padding: 28px 0; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: #F0F6FA; border-radius: 8px; padding: 5px 8px; font-size: 11px; color: var(--ink-2); }
+
 .section-title { font-size: 16px; font-weight: 800; margin: 14px 2px 8px; display: flex; justify-content: space-between; align-items: center; }
 .section-title span { color: var(--ink-2); font-size: 12px; font-weight: 600; }
 
