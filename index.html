@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yardly · 高保真演示原型</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Yardly</span>
+      <span class="brand-sub">高保真演示原型 · V1 + V2</span>
+    </div>
+    <div class="top-actions">
+      <button class="chip" id="langToggle">EN</button>
+      <span class="top-hint">桌面浏览器预览 · 点手机内按钮即可体验</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="app">
+          <div id="statusbar" class="statusbar"></div>
+          <div id="appheader" class="app-header"></div>
+          <div id="content" class="content"></div>
+          <div id="bottomnav" class="bottom-nav"></div>
+        </div>
+        <div id="overlay" class="overlay" hidden></div>
+        <div id="sheet" class="sheet" hidden></div>
+        <div id="modal" class="modal" hidden></div>
+        <div id="toast" class="toast" hidden></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
