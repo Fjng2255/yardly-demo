@@ -190,6 +190,13 @@ body { padding: 0 20px 40px; }
 .channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .channel-card { border-radius: 14px; padding: 12px; }
 
+.cat-layout { display: flex; gap: 12px; margin-top: 8px; }
+.cat-left { flex: 0 0 92px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cat-left-item { padding: 11px 8px; font-size: 12px; color: var(--ink-2); cursor: pointer; text-align: center; border-bottom: 1px solid var(--line); }
+.cat-left-item:last-child { border-bottom: 0; }
+.cat-left-item.on { color: var(--c3); font-weight: 700; background: #EAF6FC; }
+.cat-right { flex: 1; min-width: 0; }
+
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { background: #F0F6FA; border-radius: 8px; padding: 5px 8px; font-size: 11px; color: var(--ink-2); }
 

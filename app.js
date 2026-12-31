@@ -198,6 +198,7 @@
     homeFilter: { cat: "all", min: "", max: "", conds: [], ship: "all", brand: "all", freeShip: false, inspect: false, credit: "all", region: "all", sort: "default" },
     wantFilter: { cat: "all" },
     collectFilter: "all",
+    catGroup: 0,
     orders: [
       { id: "YD20261231001", itemId: 2, status: "waitShip", time: "今天 09:12" },
       { id: "YD20261230004", itemId: 4, status: "waitRecv", time: "12-30 18:40" },
@@ -764,13 +765,16 @@
   function renderCategories() {
     renderHeader(state.lang === "zh" ? "全部分类" : "All categories", { back: true });
     $("#bottomnav").innerHTML = "";
+    const g = GOOFISH_CATS[state.catGroup] || GOOFISH_CATS[0];
     $("#content").innerHTML = `
-      <div class="feed" style="grid-template-columns:1fr">
-        ${GOOFISH_CATS.map((c) => `
-          <div class="card" style="margin-bottom:8px">
-            <div style="display:flex;align-items:center;gap:10px"><div class="row-ico" style="background:#EAF6FC">${c.emoji}</div><div class="row-main">${state.lang === "zh" ? c.zh : c.en}</div></div>
-            <div class="tags" style="margin-top:8px">${c.subs.map((s) => `<span data-subcat="${c.v}:${s}">${s}</span>`).join("")}</div>
-          </div>`).join("")}
+      <div class="cat-layout">
+        <div class="cat-left">
+          ${GOOFISH_CATS.map((c, i) => `<div class="cat-left-item ${i === state.catGroup ? "on" : ""}" data-catgroup="${i}">${state.lang === "zh" ? c.zh : c.en}</div>`).join("")}
+        </div>
+        <div class="cat-right">
+          <div class="section-title" style="margin-top:0">${state.lang === "zh" ? g.zh : g.en}</div>
+          <div class="tags">${g.subs.map((s) => `<span data-subcat="${g.v}:${s}">${s}</span>`).join("")}</div>
+        </div>
       </div>`;
   }
 
@@ -1288,6 +1292,9 @@
 
     const catOpen = e.target.closest("[data-catopen]");
     if (catOpen) { state.view = "categories"; render(); return; }
+
+    const catGroup = e.target.closest("[data-catgroup]");
+    if (catGroup) { state.catGroup = Number(catGroup.dataset.catgroup); render(); return; }
 
     const subcat = e.target.closest("[data-subcat]");
     if (subcat) { toast("🏷 " + subcat.dataset.subcat.replace(":", " · ")); return; }
